@@ -138,3 +138,57 @@ footer b{color:var(--gold2)}
       <div class="feat"><h3>🇲🇦 دقة فائقة للمغرب والعالم</h3><p>تحديد تلقائي للموقع عبر GPS فور الدخول، مع زر يدوي لتوقيت المغرب الإضافي (0 / +1 ساعة) بلمسة واحدة.</p></div>
       <div class="feat"><h3>📖 مصحف وتلاوات خاشعة</h3><p>استمع للقرآن الكريم في الخلفية مع شريط إشعارات مخصص بهوية ميقات الزمردية والذهبية.</p></div>
       <div class="feat"><h3>🧭 بوصلة القبلة والتقويم المزدوج</h3><p>تحديد اتجاه الكعبة بدقة عالية مع عدّ تنازلي للصلوات وعرض التاريخ الهجري والميلادي.</p></div>
+      <div class="feat"><h3>📿 حصن المسلم والسبحة الإلكترونية</h3><p>أذكار الصباح والمساء وأذكار ما بعد الصلاة وسبحة تفاعلية مريحة للعين لشعبان ورمضان.</p></div>
+      <div class="feat"><h3>📴 يعمل بدون إنترنت</h3><p>بمجرد تحديد مدينتك مرة واحدة، تعمل مواقيت الصلاة والأذان والقبلة والأذكار بدون إنترنت.</p></div>
+      <div class="feat"><h3>🛡️ تجربة نظيفة 100%</h3><p>التطبيق خالٍ تماماً من الإعلانات المزعجة أو النوافذ المنبثقة أثناء الصلاة وقراءة القرآن.</p></div>
+    </div>
+  </div>
+
+  <!-- مساحة الإعلان الثالث -->
+  <div class="ad" id="ad3"><small>مساحة إعلانية لدعم استمرار التطبيق</small></div>
+
+  <div class="sec">
+    <h2>💬 رأيك وملاحظاتك تهمّنا</h2>
+    <div class="fbox">
+      <form action="https://formspree.io" method="POST">
+        <div class="fg"><label>الاسم الكريم (اختياري)</label><input type="text" name="name" class="fc" placeholder="اكتب اسمك هنا..."></div>
+        <div class="fg"><label>تقييمك للتطبيق</label><select name="rating" class="fc"><option value="5 نجوم">⭐⭐⭐⭐⭐ (ممتاز جداً)</option><option value="4 نجوم">⭐⭐⭐⭐ (جيد جداً)</option><option value="3 نجوم">⭐⭐⭐ (جيد)</option><option value="اقتراح">💡 لدي اقتراح أو ملاحظة</option></select></div>
+        <div class="fg"><label>رسالتك للمطوّر</label><textarea name="message" rows="3" class="fc" required placeholder="شاركنا تجربتك مع التطبيق..."></textarea></div>
+        <button type="submit" class="sbtn">إرسال الملاحظة ✉️</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>صُنع بكل حب وإتقان بواسطة <b>عبد المنعم المغربي</b> © 2026<br>جميع الحقوق محفوظة لتطبيق ميقات (Miqat)</footer>
+</div>
+
+<script>
+(function(){
+  try {
+    var now = new Date();
+    var gf = new Intl.DateTimeFormat('ar-MA',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
+    var hp = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(now);
+    var d = parseInt(hp.find(function(p){return p.type==='day'}).value,10);
+    var m = parseInt(hp.find(function(p){return p.type==='month'}).value,10);
+    var y = parseInt(hp.find(function(p){return p.type==='year'}).value,10);
+    var ms = ['','محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+    document.getElementById('dt').innerHTML = '📅 ' + gf + ' &nbsp;|&nbsp; <span class="h">🌙 ' + d + ' ' + ms[m] + ' ' + y + ' هـ</span>';
+    var p = '';
+    if(m < 8){
+      var ds = ((8 - m - 1) * 30) + (30 - d), dr = ds + 30;
+      p = '<span class="pill">⏳ باقي على شعبان: <b>' + ds + ' يوماً</b></span><span class="pill">✨ باقي على رمضان: <b>' + dr + ' يوماً</b></span>';
+    } else if(m === 8){
+      p = '<span class="pill">✨ شهر شعبان المبارك • باقي على رمضان: <b>' + (30 - d) + ' يوماً</b></span>';
+    } else if(m === 9){
+      p = '<span class="pill">🌙 رمضان كريم • اليوم <b>' + d + '</b> من الشهر الفضيل</span>';
+    } else {
+      p = '<span class="pill">✨ باقي على رمضان القادم: <b>' + (((12 - m + 8) * 30) + (30 - d)) + ' يوماً</b></span>';
+    }
+    document.getElementById('cp').innerHTML = p;
+  } catch(e) {
+    document.getElementById('dw').style.display = 'none';
+  }
+})();
+</script>
+</body>
+</html>
