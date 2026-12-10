@@ -35,7 +35,7 @@ h1{font-size:1.45rem;font-weight:900}
 .cta{text-align:center;margin:20px 0}
 .btn{display:inline-block;width:100%;max-width:440px;padding:16px 24px;background:linear-gradient(135deg,var(--gold),#b89020);color:#031913;font-weight:900;font-size:1.12rem;border-radius:16px;text-decoration:none;box-shadow:0 10px 25px rgba(212,175,55,.35)}
 .note{font-size:.8rem;color:var(--muted);margin-top:6px}
-.ad{margin:20px auto;padding:10px;text-align:center;background:rgba(255,255,255,.02);border:1px dashed var(--brd);border-radius:12px;min-height:85px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ad{margin:20px auto;padding:8px;text-align:center;background:rgba(255,255,255,.02);border:1px dashed var(--brd);border-radius:12px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .ad small{font-size:.68rem;color:#7e9990;margin-bottom:4px}
 .sec{margin-top:30px}
 .sec h2{font-size:1.2rem;font-weight:800;color:var(--gold2);margin-bottom:12px}
@@ -72,7 +72,7 @@ footer b{color:var(--gold2)}
   </div>
   <div class="top">
     <b>🕌 بوابة التحميل الرسمية — ميقات</b>
-    <span class="badge">✓ آمن وخالٍ من الإعلانات</span>
+    <span class="badge">✓ آمن وخالٍ من الإعلانات المزعجة</span>
   </div>
   <div class="hero">
     <div class="icon"><span class="ar">ميقات</span><span class="en">MIQAT</span></div>
@@ -115,16 +115,16 @@ footer b{color:var(--gold2)}
       <div class="box">
         <span class="mbadge">الطريقة الأولى • الأسرع</span>
         <h3>التثبيت المباشر في 30 ثانية</h3>
-        <div class="step"><i>📥</i><div>اضغط <b>«تحميل التطبيق مباشرة»</b> في الأعلى ثم افتح الملف <b>Miqat.apk</b>.</div></div>
-        <div class="step"><i>⚙️</i><div>اضغط <b>«الإعدادات»</b> ثم فعّل <b>«السماح من هذا المصدر»</b> وارجع خطوة للخلف.</div></div>
-        <div class="step"><i>✅</i><div>إذا ظهرت رسالة الحماية، اضغط <b>«مزيد من التفاصيل»</b> ثم <b>«التثبيت على أي حال»</b>.</div></div>
+        <div class="step"><i>📥</i><div>اضغط <b>«تحميل التطبيق مباشرة»</b> وانتظر اكتمال تنزيل الملف.</div></div>
+        <div class="step"><i>⚙️</i><div>افتح الملف، وإذا طلب الهاتف الإذن اضغط <b>«الإعدادات»</b> ثم فعّل <b>«السماح من هذا المصدر»</b>.</div></div>
+        <div class="step"><i>✅</i><div>اضغط <b>«تثبيت»</b> (وإذا ظهرت رسالة Google Play Protect اضغط <b>«مزيد من التفاصيل»</b> ثم <b>«التثبيت على أي حال»</b>).</div></div>
       </div>
       <div class="box">
         <span class="mbadge">الطريقة الثانية • في حال رفض التثبيت</span>
-        <h3>إيقاف المتجر مؤقتاً ثم التثبيت</h3>
-        <div class="step"><i>⏸️</i><div>افتح <b>إعدادات الهاتف ⚙️</b> ← <b>التطبيقات</b> ← ابحث عن <b>متجر Google Play</b> واضغط <b>«إيقاف / Disable»</b>.</div></div>
-        <div class="step"><i>📲</i><div>افتح مجلد <b>التنزيلات (Downloads)</b> واضغط على <b>Miqat.apk</b> وسيتثبت فوراً.</div></div>
-        <div class="step"><i>▶️</i><div>بعد ظهور أيقونة <b>«ميقات»</b>، ارجع للإعدادات واضغط <b>«تفعيل / Enable»</b> لمتجر Google Play.</div></div>
+        <h3>تجاوز حماية المتجر مؤقتاً</h3>
+        <div class="step"><i>⏸️</i><div>افتح إعدادات الهاتف ← التطبيقات ← ابحث عن متجر <b>Google Play</b> واضغط <b>«إيقاف / Disable»</b>.</div></div>
+        <div class="step"><i>📲</i><div>افتح مجلد التنزيلات (Downloads) واضغط على <b>Miqat.apk</b> وسيتثبت فوراً.</div></div>
+        <div class="step"><i>▶️</i><div>بعد ظهور أيقونة «ميقات»، ارجع للإعدادات واضغط <b>«تفعيل / Enable»</b> لمتجر Google Play.</div></div>
       </div>
     </div>
   </div>
@@ -137,98 +137,3 @@ footer b{color:var(--gold2)}
     <div class="grid">
       <div class="feat"><h3>🇲🇦 دقة فائقة للمغرب والعالم</h3><p>تحديد تلقائي للموقع عبر GPS فور الدخول، مع زر يدوي لتوقيت المغرب الإضافي (0 / +1 ساعة) بلمسة واحدة.</p></div>
       <div class="feat"><h3>📖 مصحف وتلاوات خاشعة</h3><p>استمع للقرآن الكريم في الخلفية مع شريط إشعارات مخصص بهوية ميقات الزمردية والذهبية.</p></div>
-      <div class="feat"><h3>🧭 بوصلة القبلة والتقويم المزدوج</h3><p>تحديد اتجاه الكعبة بدقة عالية مع عدّ تنازلي للصلوات وعرض التاريخ الهجري والميلادي.</p></div>
-      <div class="feat"><h3>📿 حصن المسلم والسبحة الإلكترونية</h3><p>أذكار الصباح والمساء وأذكار ما بعد الصلاة وسبحة تفاعلية مريحة للعين لشعبان ورمضان.</p></div>
-      <div class="feat"><h3>📴 يعمل بدون إنترنت</h3><p>بمجرد تحديد مدينتك مرة واحدة، تعمل مواقيت الصلاة والأذان والقبلة والأذكار بدون إنترنت.</p></div>
-      <div class="feat"><h3>🛡️ تجربة نظيفة 100%</h3><p>التطبيق خالٍ تماماً من الإعلانات المزعجة أو النوافذ المنبثقة أثناء الصلاة وقراءة القرآن.</p></div>
-    </div>
-  </div>
-
-  <!-- مساحة الإعلان الثالث -->
-  <div class="ad" id="ad3"><small>مساحة إعلانية لدعم استمرار التطبيق</small></div>
-
-  <div class="sec">
-    <h2>💬 رأيك وملاحظاتك تهمّنا</h2>
-    <div class="fbox">
-      <form action="https://formspree.io" method="POST">
-        <div class="fg"><label>الاسم الكريم (اختياري)</label><input type="text" name="name" class="fc" placeholder="اكتب اسمك هنا..."></div>
-        <div class="fg"><label>تقييمك للتطبيق</label><select name="rating" class="fc"><option value="5 نجوم">⭐⭐⭐⭐⭐ (ممتاز جداً)</option><option value="4 نجوم">⭐⭐⭐⭐ (جيد جداً)</option><option value="3 نجوم">⭐⭐⭐ (جيد)</option><option value="اقتراح">💡 لدي اقتراح أو ملاحظة</option></select></div>
-        <div class="fg"><label>رسالتك للمطوّر</label><textarea name="message" rows="3" class="fc" required placeholder="شاركنا تجربتك مع التطبيق..."></textarea></div>
-        <button type="submit" class="sbtn">إرسال الملاحظة ✉️</button>
-      </form>
-    </div>
-  </div>
-
-  <footer>صُنع بكل حب وإتقان بواسطة <b>عبد المنعم المغربي</b> © 2026<br>جميع الحقوق محفوظة لتطبيق ميقات (Miqat)</footer>
-</div>
-
-<script>
-(function(){
-  try {
-    var now = new Date();
-    var gf = new Intl.DateTimeFormat('ar-MA',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);
-    var hp = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(now);
-    var d = parseInt(hp.find(function(p){return p.type==='day'}).value,10);
-    var m = parseInt(hp.find(function(p){return p.type==='month'}).value,10);
-    var y = parseInt(hp.find(function(p){return p.type==='year'}).value,10);
-    var ms = ['','محرم','صفر','ربيع الأول','ربيع الثاني','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
-    document.getElementById('dt').innerHTML = '📅 ' + gf + ' &nbsp;|&nbsp; <span class="h">🌙 ' + d + ' ' + ms[m] + ' ' + y + ' هـ</span>';
-    var p = '';
-    if(m < 8){
-      var ds = ((8 - m - 1) * 30) + (30 - d), dr = ds + 30;
-      p = '<span class="pill">⏳ باقي على شعبان: <b>' + ds + ' يوماً</b></span><span class="pill">✨ باقي على رمضان: <b>' + dr + ' يوماً</b></span>';
-    } else if(m === 8){
-      p = '<span class="pill">✨ شهر شعبان المبارك • باقي على رمضان: <b>' + (30 - d) + ' يوماً</b></span>';
-    } else if(m === 9){
-      p = '<span class="pill">🌙 رمضان كريم • اليوم <b>' + d + '</b> من الشهر الفضيل</span>';
-    } else {
-      p = '<span class="pill">✨ باقي على رمضان القادم: <b>' + (((12 - m + 8) * 30) + (30 - d)) + ' يوماً</b></span>';
-    }
-    document.getElementById('cp').innerHTML = p;
-  } catch(e) {
-    document.getElementById('dw').style.display = 'none';
-  }
-})();
-</script> 
-  <script>
-(function() {
-  const adSlots = ['ad1', 'ad2', 'ad3'];
-  function loadAdsterraBanner(index) {
-    if (index >= adSlots.length) return;
-    const container = document.getElementById(adSlots[index]);
-    if (!container) { loadAdsterraBanner(index + 1); return; }
-    container.innerHTML = '';
-    const iframe = document.createElement('iframe');
-    iframe.width = 320;
-    iframe.height = 50;
-    iframe.frameBorder = '0';
-    iframe.scrolling = 'no';
-    iframe.style.border = 'none';
-    iframe.style.overflow = 'hidden';
-    container.appendChild(iframe);
-    const doc = iframe.contentWindow.document;
-    doc.open();
-    doc.write(`
-      <!DOCTYPE html>
-      <html><body style="margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;">
-      <script>
-        atOptions = {
-          'key' : '079b8b549e1894f26c61bd773bd8532d',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      <\/script>
-      <script>document.write('<scr'+'ipt data-cfasync="false" src="https://' + 'bicea.org' + '/22/' + atOptions.key + '"><\/scr'+'ipt>');<\/script>
-      </body></html>
-    `);
-    doc.close();
-    setTimeout(() => loadAdsterraBanner(index + 1), 600);
-  }
-  window.addEventListener('load', () => loadAdsterraBanner(0));
-})();
-</script>
-
-</body>
-</html>
