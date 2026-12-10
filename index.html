@@ -189,6 +189,46 @@ footer b{color:var(--gold2)}
     document.getElementById('dw').style.display = 'none';
   }
 })();
+</script> 
+  <script>
+(function() {
+  const adSlots = ['ad1', 'ad2', 'ad3'];
+  function loadAdsterraBanner(index) {
+    if (index >= adSlots.length) return;
+    const container = document.getElementById(adSlots[index]);
+    if (!container) { loadAdsterraBanner(index + 1); return; }
+    container.innerHTML = '';
+    const iframe = document.createElement('iframe');
+    iframe.width = 320;
+    iframe.height = 50;
+    iframe.frameBorder = '0';
+    iframe.scrolling = 'no';
+    iframe.style.border = 'none';
+    iframe.style.overflow = 'hidden';
+    container.appendChild(iframe);
+    const doc = iframe.contentWindow.document;
+    doc.open();
+    doc.write(`
+      <!DOCTYPE html>
+      <html><body style="margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;">
+      <script>
+        atOptions = {
+          'key' : '079b8b549e1894f26c61bd773bd8532d',
+          'format' : 'iframe',
+          'height' : 50,
+          'width' : 320,
+          'params' : {}
+        };
+      <\/script>
+      <script data-cfasync="false" src="https://bicea.org"><\/script>
+      </body></html>
+    `);
+    doc.close();
+    setTimeout(() => loadAdsterraBanner(index + 1), 600);
+  }
+  window.addEventListener('load', () => loadAdsterraBanner(0));
+})();
 </script>
+
 </body>
 </html>
