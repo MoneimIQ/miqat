@@ -248,33 +248,37 @@ footer b{color:var(--gold2)}
 })();
 </script>
 <script>
-  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
-  formspree('initForm', {
-    formElement: '#miqat-form',
-    formId: 'mljngnyz',
-    useDefaultStyles: false,
-    disable: function() {
-      var btn = document.getElementById('miqat-submit');
-      btn.textContent = 'جاري الإرسال...';
-      btn.disabled = true;
-    },
-    enable: function() {
-      var btn = document.getElementById('miqat-submit');
+  document.getElementById('miqat-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var form = e.target;
+    var btn = document.getElementById('miqat-submit');
+    btn.textContent = 'جاري الإرسال...';
+    btn.disabled = true;
+
+    var endpoint = 'https://' + 'formspree.io' + '/f/' + 'mljngnyz';
+
+    try {
+      var res = await fetch(endpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        document.getElementById('miqat-thanks').style.display = 'block';
+      } else {
+        var data = await res.json();
+        alert(data.error || 'تعذر الإرسال، تأكد من ملء الرسالة بشكل صحيح.');
+        btn.textContent = 'إرسال الملاحظة ✉️';
+        btn.disabled = false;
+      }
+    } catch (err) {
+      alert('خطأ في الاتصال بالشبكة، تأكد من اتصالك بالإنترنت.');
       btn.textContent = 'إرسال الملاحظة ✉️';
       btn.disabled = false;
-    },
-    onSuccess: function() {
-      document.getElementById('miqat-form').style.display = 'none';
-      document.getElementById('miqat-thanks').style.display = 'block';
-    },
-    onError: function() {
-      alert('تأكد من كتابة رسالتك بشكل صحيح ثم حاول مرة أخرى.');
-    },
-    onFailure: function() {
-      alert('تعذر الاتصال، تأكد من إيقاف مانع الإعلانات أو جرب متصفحاً آخر.');
     }
   });
 </script>
-<script src="https://unpkg.com" defer></script>
 </body>
 </html>
