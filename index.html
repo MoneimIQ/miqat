@@ -6,99 +6,255 @@
 <title>ميقات (Miqat) — مواقيت الصلاة والقرآن الكريم</title>
 <meta property="og:title" content="ميقات (Miqat) — مواقيت الصلاة والقرآن الكريم">
 <meta property="og:description" content="تطبيق إسلامي مغربي أصيل: مواقيت الصلاة الدقيقة، القرآن الكريم، القبلة، والعد التنازلي لشعبان ورمضان.">
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#031913;--card:#0a3b2e;--gold:#d4af37;--gold2:#f5d97e;--txt:#f7faf9;--muted:#c2d1cc;--brd:rgba(212,175,55,.35)}
+:root{
+  --bg:#062117;
+  --bg-deep:#03140e;
+  --card:rgba(10, 49, 35, 0.78);
+  --gold:#D4AF37;
+  --gold-light:#F6DF8B;
+  --gold-dark:#9E7B1C;
+  --txt:#F8FAF9;
+  --muted:#BFD3CB;
+  --brd:rgba(212, 175, 55, 0.32);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',sans-serif;background:radial-gradient(circle at top,#0a4234 0%,var(--bg) 70%);color:var(--txt);line-height:1.65}
-.wrap{max-width:920px;margin:0 auto;padding:16px 14px 50px}
-.date-box{background:linear-gradient(135deg,rgba(10,59,46,.95),rgba(3,25,19,.98));border:1px solid var(--gold);border-radius:16px;padding:12px;margin-bottom:16px;text-align:center}
-.dual{font-weight:800;font-size:.95rem;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.dual span.h{color:var(--gold2)}
-.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
-.pill{background:rgba(212,175,55,.14);border:1px solid var(--brd);padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:700}
-.pill b{color:var(--gold2)}
-.top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--brd);font-size:.85rem}
-.top b{color:var(--gold2)}
-.badge{background:rgba(212,175,55,.15);border:1px solid var(--brd);color:var(--gold2);padding:3px 10px;border-radius:99px;font-size:.75rem}
-.hero{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin-top:20px;background:var(--card);border:1px solid var(--brd);border-radius:22px;padding:20px}
-.icon{width:96px;height:96px;border-radius:22px;background:linear-gradient(135deg,#062c22,#0f5240);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(212,175,55,.25)}
-.icon .ar{font-family:'Amiri',serif;font-size:1.85rem;color:var(--gold2);line-height:1}
-.icon .en{font-size:.65rem;letter-spacing:2px;color:var(--muted)}
-h1{font-size:1.45rem;font-weight:900}
-.dev{color:var(--gold2);font-weight:700;font-size:.9rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tag{background:rgba(255,255,255,.07);padding:2px 9px;border-radius:7px;font-size:.75rem;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0;text-align:center;background:rgba(255,255,255,.03);border-radius:14px;padding:12px 6px;border:1px solid rgba(255,255,255,.08)}
-.stats b{display:block;color:var(--gold2);font-size:1rem}
-.stats span{font-size:.72rem;color:var(--muted)}
-.cta{text-align:center;margin:20px 0}
-.btn{display:inline-block;width:100%;max-width:440px;padding:16px 24px;background:linear-gradient(135deg,var(--gold),#b89020);color:#031913;font-weight:900;font-size:1.12rem;border-radius:16px;text-decoration:none;box-shadow:0 10px 25px rgba(212,175,55,.35)}
-.note{font-size:.8rem;color:var(--muted);margin-top:6px}
-.ad{margin:20px auto;padding:10px;text-align:center;background:rgba(255,255,255,.02);border:1px dashed var(--brd);border-radius:12px;min-height:85px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ad small{font-size:.68rem;color:#7e9990;margin-bottom:4px}
-.sec{margin-top:30px}
-.sec h2{font-size:1.2rem;font-weight:800;color:var(--gold2);margin-bottom:12px}
-.scroll{display:flex;gap:14px;overflow-x:auto;padding-bottom:12px}
-.phone{flex:0 0 200px;background:#080d0b;border:3px solid #2c3e38;border-radius:26px;padding:8px;text-align:center}
-.notch{width:54px;height:8px;background:#16221e;border-radius:99px;margin:0 auto 6px}
-.scr{aspect-ratio:9/19;border-radius:16px;overflow:hidden;background:#062c22;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:var(--muted);padding:10px}
-.scr img{width:100%;height:100%;object-fit:cover}
-.cap{margin-top:8px;font-size:.8rem;font-weight:700;color:var(--gold2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.box{background:rgba(10,59,46,.7);border:1px solid var(--brd);border-radius:18px;padding:16px}
-.mbadge{display:inline-block;background:var(--gold);color:#031913;font-weight:800;font-size:.78rem;padding:2px 10px;border-radius:99px;margin-bottom:8px}
-.box h3{font-size:1.05rem;margin-bottom:10px}
-.step{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.04);border-radius:12px;padding:10px;margin-bottom:8px;font-size:.88rem}
-.step i{font-style:normal;font-size:1.3rem}
-.step b{color:var(--gold2)}
-.feat{background:rgba(10,59,46,.55);border:1px solid rgba(212,175,55,.18);border-radius:14px;padding:15px}
-.feat h3{color:var(--gold2);font-size:.98rem;margin-bottom:4px}
-.feat p{font-size:.86rem;color:var(--muted)}
-.fbox{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:18px}
-.fg{margin-bottom:12px}
-.fg label{display:block;font-size:.86rem;color:var(--gold2);margin-bottom:4px}
-.fc{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--brd);background:#031913;color:#fff;font-family:'Cairo',sans-serif}
-.sbtn{background:var(--gold);color:#031913;font-weight:800;border:none;padding:11px 22px;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif}
-footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--brd);text-align:center;font-size:.84rem;color:var(--muted)}
-footer b{color:var(--gold2)}
+body{
+  font-family:'Cairo',sans-serif;
+  background-color:var(--bg);
+  color:var(--txt);
+  line-height:1.6;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+.zellige-bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 15% 40%, rgba(16, 86, 61, 0.35) 0%, transparent 50%),
+    linear-gradient(180deg, #07291d 0%, var(--bg) 45%, var(--bg-deep) 100%);
+}
+.zellige-bg::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:0.42;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M48 0L60 12L76 12L76 28L88 40L76 52L76 68L60 68L48 80L36 68L20 68L20 52L8 40L20 28L20 12L36 12Z' transform='translate(0,8)'/%3E%3Cpolygon points='48,18 57,39 78,48 57,57 48,78 39,57 18,48 39,39'/%3E%3Crect x='27' y='27' width='42' height='42' transform='rotate(45 48 48)' stroke-opacity='0.12'/%3E%3Ccircle cx='48' cy='48' r='6' stroke-opacity='0.25'/%3E%3Cpath d='M0 0L12 12M96 0L84 12M0 96L12 84M96 96L84 84'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:96px 96px;
+}
+.wrap{max-width:900px;margin:0 auto;padding:12px 14px 48px}
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  background:rgba(4, 24, 17, 0.85);
+  border:1px solid var(--brd);
+  border-radius:14px;
+  backdrop-filter:blur(10px);
+  font-size:.82rem;
+  margin-bottom:10px;
+}
+.top-bar b{color:var(--gold-light);font-weight:800}
+.badge{
+  background:linear-gradient(135deg, rgba(212,175,55,.2), rgba(212,175,55,.08));
+  border:1px solid var(--brd);
+  color:var(--gold-light);
+  padding:2px 10px;
+  border-radius:99px;
+  font-size:.73rem;
+  font-weight:700;
+  white-space:nowrap;
+}
+.date-box{
+  background:linear-gradient(145deg, rgba(12, 56, 40, 0.88), rgba(5, 28, 20, 0.94));
+  border:1px solid var(--brd);
+  border-radius:14px;
+  padding:9px 12px;
+  margin-bottom:12px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.dual{font-weight:800;font-size:.85rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dual span.h{color:var(--gold-light)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{
+  background:rgba(212,175,55,.13);
+  border:1px solid rgba(212,175,55,.28);
+  padding:3px 10px;
+  border-radius:99px;
+  font-size:.76rem;
+  font-weight:700;
+}
+.pill b{color:var(--gold-light)}
+.hero-card{
+  background:linear-gradient(160deg, rgba(13, 62, 44, 0.9) 0%, rgba(6, 33, 23, 0.96) 100%);
+  border:1px solid rgba(212, 175, 55, 0.45);
+  border-radius:22px;
+  padding:18px;
+  box-shadow:0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(246, 223, 139, 0.18);
+  backdrop-filter:blur(12px);
+}
+.hero-head{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
+.icon{
+  width:84px;
+  height:84px;
+  border-radius:20px;
+  background:linear-gradient(145deg, #0b4430, #041d14);
+  border:2px solid var(--gold);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 18px rgba(212,175,55,.25), inset 0 2px 4px rgba(246,223,139,.25);
+  position:relative;
+}
+.icon::after{content:"";position:absolute;inset:4px;border-radius:14px;border:1px solid rgba(212,175,55,.28);pointer-events:none}
+.icon .ar{font-family:'Amiri',serif;font-size:1.75rem;color:var(--gold-light);line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.icon .en{font-size:.6rem;letter-spacing:2.5px;color:var(--muted);margin-top:2px;font-weight:700}
+h1{font-size:1.32rem;font-weight:900;line-height:1.35;color:#fff}
+.dev{color:var(--gold-light);font-weight:700;font-size:.86rem;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tag{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.16);padding:2px 8px;border-radius:7px;font-size:.72rem;color:var(--muted)}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  margin:14px 0;
+  text-align:center;
+  background:rgba(3, 20, 14, 0.55);
+  border-radius:14px;
+  padding:9px 6px;
+  border:1px solid rgba(212,175,55,.18);
+}
+.stats b{display:block;color:var(--gold-light);font-size:.94rem}
+.stats span{font-size:.7rem;color:var(--muted)}
+.cta{text-align:center;margin-top:6px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  max-width:460px;
+  padding:15px 22px;
+  background:linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+  color:#041a12;
+  font-weight:900;
+  font-size:1.08rem;
+  border-radius:15px;
+  text-decoration:none;
+  box-shadow:0 10px 26px rgba(212,175,55,.35), inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(212,175,55,.45)}
+.note{font-size:.76rem;color:var(--muted);margin-top:7px}
+.ad{
+  margin:16px auto;
+  padding:6px;
+  text-align:center;
+  background:rgba(4, 24, 17, 0.55);
+  border:1px dashed rgba(212,175,55,.24);
+  border-radius:12px;
+  min-height:64px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.ad small{font-size:.66rem;color:#84a397}
+.sec{margin-top:26px}
+.sec h2{font-size:1.15rem;font-weight:800;color:var(--gold-light);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.phone{flex:0 0 192px;background:linear-gradient(180deg, #0b1612, #050b09);border:2px solid rgba(212,175,55,.35);border-radius:24px;padding:7px;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.notch{width:48px;height:6px;background:#192b24;border-radius:99px;margin:0 auto 6px}
+.scr{aspect-ratio:9/19;border-radius:15px;overflow:hidden;background:#062117;display:flex;align-items:center;justify-content:center;font-size:.76rem;color:var(--muted);padding:6px}
+.scr img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+.cap{margin-top:7px;font-size:.76rem;font-weight:700;color:var(--gold-light)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:15px;box-shadow:0 10px 24px rgba(0,0,0,.28);backdrop-filter:blur(8px)}
+.mbadge{display:inline-block;background:linear-gradient(135deg, var(--gold-light), var(--gold));color:#041a12;font-weight:800;font-size:.74rem;padding:2px 10px;border-radius:99px;margin-bottom:7px}
+.box h3{font-size:1rem;margin-bottom:9px;color:#fff}
+.step{display:flex;gap:9px;align-items:flex-start;background:rgba(3, 20, 14, 0.55);border:1px solid rgba(212,175,55,.12);border-radius:11px;padding:9px;margin-bottom:7px;font-size:.84rem}
+.step:last-child{margin-bottom:0}
+.step i{font-style:normal;font-size:1.15rem}
+.step b{color:var(--gold-light)}
+.feat{background:var(--card);border:1px solid rgba(212,175,55,.22);border-radius:15px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.22);backdrop-filter:blur(8px)}
+.feat h3{color:var(--gold-light);font-size:.95rem;margin-bottom:4px}
+.feat p{font-size:.83rem;color:var(--muted)}
+.fbox{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:16px;box-shadow:0 12px 28px rgba(0,0,0,.3);backdrop-filter:blur(8px)}
+.fg{margin-bottom:11px}
+.fg label{display:block;font-size:.84rem;color:var(--gold-light);margin-bottom:4px;font-weight:700}
+.fc{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--brd);background:rgba(3, 20, 14, 0.85);color:#fff;font-family:'Cairo',sans-serif}
+.fc:focus{outline:none;border-color:var(--gold-light)}
+.sbtn{background:linear-gradient(135deg, var(--gold-light), var(--gold));color:#041a12;font-weight:800;border:none;padding:11px 24px;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif;box-shadow:0 6px 16px rgba(212,175,55,.25)}
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--brd);text-align:center;font-size:.82rem;color:var(--muted)}
+footer b{color:var(--gold-light)}
+@media (max-width:600px){
+  .date-box{justify-content:center;text-align:center}
+  .dual{justify-content:center}
+  .pills{justify-content:center}
+  .hero-head{grid-template-columns:74px 1fr;gap:12px}
+  .icon{width:74px;height:74px}
+  .icon .ar{font-size:1.55rem}
+  h1{font-size:1.18rem}
+}
 </style>
 </head>
 <body>
+<div class="zellige-bg"></div>
 <div class="wrap">
+  <div class="top-bar">
+    <b>🕌 بوابة التحميل الرسمية — ميقات</b>
+    <span class="badge">✓ آمن وخالٍ من الإعلانات</span>
+  </div>
+
   <div class="date-box" id="dw">
     <div class="dual" id="dt">📅 جاري تحميل التاريخ...</div>
     <div class="pills" id="cp"></div>
   </div>
-  <div class="top">
-    <b>🕌 بوابة التحميل الرسمية — ميقات</b>
-    <span class="badge">✓ آمن وخالٍ من الإعلانات</span>
-  </div>
-  <div class="hero">
-    <div class="icon"><span class="ar">ميقات</span><span class="en">MIQAT</span></div>
-    <div>
-      <h1>ميقات (Miqat) — مواقيت الصلاة والقرآن</h1>
-      <div class="dev">تطوير: عبد المنعم المغربي</div>
-      <div class="tags">
-        <span class="tag">🇲🇦 طابع مغربي أصيل</span>
-        <span class="tag">⏰ توقيت المغرب 0 / +1</span>
-        <span class="tag">📴 يعمل بدون إنترنت</span>
+
+  <div class="hero-card">
+    <div class="hero-head">
+      <div class="icon"><span class="ar">ميقات</span><span class="en">MIQAT</span></div>
+      <div>
+        <h1>ميقات (Miqat) — مواقيت الصلاة والقرآن</h1>
+        <div class="dev">تطوير: عبد المنعم المغربي</div>
+        <div class="tags">
+          <span class="tag">🇲🇦 طابع مغربي أصيل</span>
+          <span class="tag">⏰ توقيت المغرب 0 / +1</span>
+          <span class="tag">📴 يعمل بدون إنترنت</span>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="stats">
-    <div><b>4.9 ★</b><span>تقييم التجربة</span></div>
-    <div><b>100%</b><span>آمن ومفحوص</span></div>
-    <div><b>أندرويد</b><span>Android 8.0+</span></div>
-    <div><b>مجاني</b><span>بلا إعلانات مزعجة</span></div>
-  </div>
-  <div class="cta">
-    <a id="dlBtn" href="#" class="btn">⬇ تحميل التطبيق مباشرة (APK)</a><script>document.getElementById('dlBtn').href = ['https:/', 'github.com', 'MoneimIQ', 'miqat', 'releases', 'latest', 'download', 'Miqat.apk'].join('/');</script>
-    <div class="note">إصدار رسمي مباشر من المطوّر • حجم خفيف وسريع التثبيت</div>
+
+    <div class="stats">
+      <div><b>4.9 ★</b><span>تقييم التجربة</span></div>
+      <div><b>100%</b><span>آمن ومفحوص</span></div>
+      <div><b>أندرويد</b><span>Android 8.0+</span></div>
+      <div><b>مجاني</b><span>بلا إعلانات مزعجة</span></div>
+    </div>
+
+    <div class="cta">
+      <a id="dlBtn" href="#" class="btn">⬇ تحميل التطبيق مباشرة (APK)</a><script>document.getElementById('dlBtn').href = ['https:/', 'github.com', 'MoneimIQ', 'miqat', 'releases', 'latest', 'download', 'Miqat.apk'].join('/');</script>
+      <div class="note">إصدار رسمي مباشر من المطوّر • حجم خفيف وسريع التثبيت</div>
+    </div>
   </div>
 
   <!-- مساحة الإعلان الأول -->
-    <div class="ad" id="ad1">
+  <div class="ad" id="ad1">
     <script>
       atOptions = {
         'key' : '74b66e03e701db698c28a6a952e19d24',
@@ -112,12 +268,12 @@ footer b{color:var(--gold2)}
       s.src = 'https://' + 'bicea' + '.org/' + '22/' + '74b66e03e701db698c28a6a952e19d24';
       document.getElementById('ad1').appendChild(s);
     </script>
-    </div>
+  </div>
 
   <div class="sec">
     <h2>📱 لقطات من داخل التطبيق</h2>
     <div class="scroll">
-            <div class="phone"><div class="notch"></div><div class="scr"><img src="screen1.jpg" alt="مواقيت الصلاة" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen1.jpg'"></div><div class="cap">مواقيت الصلاة والعدّ التنازلي</div></div>
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen1.jpg" alt="مواقيت الصلاة" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen1.jpg'"></div><div class="cap">مواقيت الصلاة والعدّ التنازلي</div></div>
       <div class="phone"><div class="notch"></div><div class="scr"><img src="screen2.jpg" alt="القرآن الكريم" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen2.jpg'"></div><div class="cap">تلاوة القرآن والمشغل الصوتي</div></div>
       <div class="phone"><div class="notch"></div><div class="scr"><img src="screen3.jpg" alt="القبلة والأذكار" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen3.jpg'"></div><div class="cap">اتجاه القبلة والأذكار اليومية</div></div>
       <div class="phone"><div class="notch"></div><div class="scr"><img src="screen4.jpg" alt="السبحة والتقويم" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen4.jpg'"></div><div class="cap">السبحة الإلكترونية والتقويم الهجري</div></div>
@@ -144,7 +300,6 @@ footer b{color:var(--gold2)}
       </div>
     </div>
   </div>
-
   <!-- مساحة الإعلان الثاني -->
   <div class="ad" id="ad2"><small>مساحة إعلانية لدعم استمرار التطبيق</small></div>
 
@@ -165,19 +320,20 @@ footer b{color:var(--gold2)}
 
   <div class="sec">
     <h2>💬 رأيك وملاحظاتك تهمّنا</h2>
-        <div class="fbox">
-    <form id="miqat-form">
-      <div class="fg"><label>الاسم الكريم (اختياري)</label><input type="text" name="name" class="fc" dir="auto" placeholder="اكتب اسمك هنا..."></div>
-      <div class="fg"><label>تقييمك للتطبيق</label><select name="rating" class="fc"><option value="5 نجوم (ممتاز جداً)">⭐⭐⭐⭐⭐ (ممتاز جداً)</option><option value="4 نجوم (جيد جداً)">⭐⭐⭐⭐ (جيد جداً)</option><option value="3 نجوم (جيد)">⭐⭐⭐ (جيد)</option><option value="2 نجمتان (مقبول)">⭐⭐ (مقبول)</option><option value="1 نجمة (يحتاج تحسين)">⭐ (يحتاج تحسين)</option></select></div>
-      <div class="fg"><label>رسالتك للمطوّر</label><textarea name="message" rows="3" class="fc" dir="auto" required placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea></div>
-      <button type="submit" id="miqat-submit" class="sbtn" data-fs-submit-btn>إرسال الملاحظة ✉️</button>
-    </form>
-    <div id="miqat-thanks" style="display:none; text-align:center; padding:25px 10px; color:#facc15;">
-      <div style="font-size:36px; margin-bottom:8px;">✅</div>
-      <h3 style="margin:0 0 8px 0;">جزاك الله خيراً!</h3>
-      <p style="margin:0; color:#e2e8f0; font-size:14px;">تم استلام ملاحظتك بنجاح، شكراً لمساهمتك في تطوير تطبيق <strong>ميقات</strong>.</p>
+    <div class="fbox">
+      <form id="miqat-form">
+        <div class="fg"><label>الاسم الكريم (اختياري)</label><input type="text" name="name" class="fc" dir="auto" placeholder="اكتب اسمك هنا..."></div>
+        <div class="fg"><label>تقييمك للتطبيق</label><select name="rating" class="fc"><option value="5 نجوم (ممتاز جداً)">⭐⭐⭐⭐⭐ (ممتاز جداً)</option><option value="4 نجوم (جيد جداً)">⭐⭐⭐⭐ (جيد جداً)</option><option value="3 نجوم (جيد)">⭐⭐⭐ (جيد)</option><option value="2 نجمتان (مقبول)">⭐⭐ (مقبول)</option><option value="1 نجمة (يحتاج تحسين)">⭐ (يحتاج تحسين)</option></select></div>
+        <div class="fg"><label>رسالتك للمطوّر</label><textarea name="message" rows="3" class="fc" dir="auto" required placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea></div>
+        <button type="submit" id="miqat-submit" class="sbtn" data-fs-submit-btn>إرسال الملاحظة ✉️</button>
+      </form>
+      <div id="miqat-thanks" style="display:none; text-align:center; padding:25px 10px; color:#F6DF8B;">
+        <div style="font-size:36px; margin-bottom:8px;">✅</div>
+        <h3 style="margin:0 0 8px 0;">جزاك الله خيراً!</h3>
+        <p style="margin:0; color:#e2e8f0; font-size:14px;">تم استلام ملاحظتك بنجاح، شكراً لمساهمتك في تطوير تطبيق <strong>ميقات</strong>.</p>
+      </div>
     </div>
-        </div>
+  </div>
 
   <footer>صُنع بكل حب وإتقان بواسطة <b>عبد المنعم المغربي</b> © 2026<br>جميع الحقوق محفوظة لتطبيق ميقات (Miqat)</footer>
 </div>
@@ -209,8 +365,8 @@ footer b{color:var(--gold2)}
     document.getElementById('dw').style.display = 'none';
   }
 })();
-</script> 
-  <script>
+</script>
+<script>
 (function() {
   const adSlots = ['ad1', 'ad2', 'ad3'];
   function loadAdsterraBanner(index) {
