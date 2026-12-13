@@ -364,22 +364,7 @@ footer b{color:var(--gold-light)}
 (function() {
   var host = 'https://' + 'bicea.org';
 
-  var container = document.getElementById('ad1');
-  if (container) {
-    container.innerHTML = '';
-    var iframe = document.createElement('iframe');
-    iframe.width = 320;
-    iframe.height = 50;
-    iframe.frameBorder = '0';
-    iframe.scrolling = 'no';
-    iframe.style.border = 'none';
-    iframe.style.overflow = 'hidden';
-    container.appendChild(iframe);
-    var doc = iframe.contentWindow.document;
-    doc.open();
-    doc.write('<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;"><script>atOptions={"key":"079b8b549e1894f26c61bd773bd8532d","format":"iframe","height":50,"width":320,"params":{}};<\/script><script data-cfasync="false" src="' + host + '/079b8b549e1894f26c61bd773bd8532d/invoke.js"><\/script></body></html>');
-    doc.close();
-  }
+ 
 
   var s2 = document.createElement('script');
   s2.async = true;
