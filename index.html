@@ -295,8 +295,10 @@ footer b{color:var(--gold-light)}
       </div>
     </div>
   </div>
-  <!-- مساحة الإعلان الثاني -->
-  <div class="ad" id="ad2"><small>مساحة إعلانية لدعم استمرار التطبيق</small></div>
+  <!-- مساحة الإعلان الثاني (Native Banner) -->
+  <div class="ad" id="ad2" style="height:auto; min-height:90px; padding:8px; overflow:visible;">
+    <div id="container-5fd7ad117e78d0feff1cdc958c49a177"></div>
+  </div>
 
   <div class="sec">
     <h2>✨ لماذا يتفوّق «ميقات» على باقي التطبيقات؟</h2>
@@ -309,9 +311,6 @@ footer b{color:var(--gold-light)}
       <div class="feat"><h3>🛡️ تجربة نظيفة 100%</h3><p>التطبيق خالٍ تماماً من الإعلانات المزعجة أو النوافذ المنبثقة أثناء الصلاة وقراءة القرآن.</p></div>
     </div>
   </div>
-
-  <!-- مساحة الإعلان الثالث -->
-  <div class="ad" id="ad3"><small>مساحة إعلانية لدعم استمرار التطبيق</small></div>
 
   <div class="sec">
     <h2>💬 رأيك وملاحظاتك تهمّنا</h2>
@@ -363,13 +362,12 @@ footer b{color:var(--gold-light)}
 </script>
 <script>
 (function() {
-  const adSlots = ['ad1', 'ad2', 'ad3'];
-  function loadAdsterraBanner(index) {
-    if (index >= adSlots.length) return;
-    const container = document.getElementById(adSlots[index]);
-    if (!container) { loadAdsterraBanner(index + 1); return; }
+  var host = 'https://' + 'bicea.org';
+
+  var container = document.getElementById('ad1');
+  if (container) {
     container.innerHTML = '';
-    const iframe = document.createElement('iframe');
+    var iframe = document.createElement('iframe');
     iframe.width = 320;
     iframe.height = 50;
     iframe.frameBorder = '0';
@@ -377,27 +375,22 @@ footer b{color:var(--gold-light)}
     iframe.style.border = 'none';
     iframe.style.overflow = 'hidden';
     container.appendChild(iframe);
-    const doc = iframe.contentWindow.document;
+    var doc = iframe.contentWindow.document;
     doc.open();
-    doc.write(`
-      <!DOCTYPE html>
-      <html><body style="margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;">
-      <script>
-        atOptions = {
-          'key' : '079b8b549e1894f26c61bd773bd8532d',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      <\/script>
-      <script data-cfasync="false" src="https://bicea.org"><\/script>
-      </body></html>
-    `);
+    doc.write('<!DOCTYPE html><html><body style="margin:0;padding:0;background:transparent;display:flex;justify-content:center;align-items:center;"><script>atOptions={"key":"079b8b549e1894f26c61bd773bd8532d","format":"iframe","height":50,"width":320,"params":{}};<\/script><script data-cfasync="false" src="' + host + '/079b8b549e1894f26c61bd773bd8532d/invoke.js"><\/script></body></html>');
     doc.close();
-    setTimeout(() => loadAdsterraBanner(index + 1), 600);
   }
-  window.addEventListener('load', () => loadAdsterraBanner(0));
+
+  var s2 = document.createElement('script');
+  s2.async = true;
+  s2.setAttribute('data-cfasync', 'false');
+  s2.src = host + '/21/5fd7ad117e78d0feff1cdc958c49a177';
+  document.body.appendChild(s2);
+
+  var s3 = document.createElement('script');
+  s3.setAttribute('data-cfasync', 'false');
+  s3.src = host + '/14/0f9c5f48909fa3ad14b78a3d792d4ee7';
+  document.body.appendChild(s3);
 })();
 </script>
 <script>
