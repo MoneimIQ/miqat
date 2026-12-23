@@ -140,14 +140,15 @@ body{
 .hero-head{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
 .icon{
   width:84px;height:84px;border-radius:20px;
-  background:linear-gradient(145deg, var(--bg-top), var(--bg-deep));
-  border:2px solid var(--gold);display:flex;flex-direction:column;
+  background:linear-gradient(145deg, var(--bg-top) 0%, var(--bg-deep) 100%);
+  border:2.2px solid var(--gold);display:flex;
   align-items:center;justify-content:center;
-  box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 18px var(--glow);position:relative;
+  box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 20px var(--glow);
+  position:relative;overflow:hidden;
+  transition:background .45s ease, border-color .45s ease, box-shadow .45s ease;
 }
-.icon::after{content:"";position:absolute;inset:4px;border-radius:14px;border:1px solid var(--brd);pointer-events:none}
-.icon .ar{font-family:'Amiri',serif;font-size:1.75rem;color:var(--gold-light);line-height:1}
-.icon .en{font-size:.6rem;letter-spacing:2.5px;color:var(--muted);margin-top:2px;font-weight:700}
+.icon::after{content:"";position:absolute;inset:3px;border-radius:15px;border:1px solid var(--brd);pointer-events:none}
+.icon svg{width:66px;height:66px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
 h1{font-size:1.3rem;font-weight:900;line-height:1.35;color:#fff}
 .dev{color:var(--gold-light);font-weight:700;font-size:.86rem;margin-top:2px}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
@@ -245,10 +246,31 @@ footer b{color:var(--gold-light)}
     <div class="dual" id="dt">📅 جاري تحميل التاريخ...</div>
     <div class="pills" id="cp"></div>
   </div>
-
   <div class="hero-card">
     <div class="hero-head">
-      <div class="icon"><span class="ar">ميقات</span><span class="en">MIQAT</span></div>
+            <div class="icon" aria-label="شعار تطبيق ميقات">
+        <svg viewBox="0 0 100 100" xmlns="http://w3.org">
+          <defs>
+            <linearGradient id="miqatGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:var(--gold-light)"/>
+              <stop offset="55%" style="stop-color:var(--gold)"/>
+              <stop offset="100%" style="stop-color:var(--gold-dark)"/>
+            </linearGradient>
+          </defs>
+          <!-- النجمة المثمنة المغربية -->
+          <g fill="none" stroke="url(#miqatGold)" stroke-width="3.6" stroke-linejoin="round">
+            <rect x="21" y="21" width="58" height="58" rx="3"/>
+            <rect x="21" y="21" width="58" height="58" rx="3" transform="rotate(45 50 50)"/>
+          </g>
+          <!-- الهلال والنجمة في الأعلى -->
+          <path d="M55 24 A11 11 0 1 0 62 42 A8.8 8.8 0 1 1 55 24 Z" fill="url(#miqatGold)"/>
+          <polygon points="56,30 57.3,33 60.5,33.3 58,35.4 58.8,38.5 56,36.8 53.2,38.5 54,35.4 51.5,33.3 54.7,33" fill="url(#miqatGold)"/>
+          <!-- القبة والمئذنة الأندلسية البيضاء -->
+          <path d="M23 73 H77 V69 H73 V53 H66 V64 H62 V53 C62 46 56 42 50 42 C44 42 38 46 38 53 V64 H34 V53 H27 V69 H23 Z" fill="#FFFFFF"/>
+          <!-- باب القوس المغربي -->
+          <path d="M46.5 69 V58 C46.5 55.8 48 54.3 50 54.3 C52 54.3 53.5 55.8 53.5 58 V69 Z" style="fill:var(--bg-deep)"/>
+        </svg>
+            </div>
       <div>
         <h1>ميقات (Miqat) — مواقيت الصلاة والقرآن</h1>
         <div class="dev">تطوير: عبد المنعم المغربي</div>
