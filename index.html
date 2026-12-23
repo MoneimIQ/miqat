@@ -206,6 +206,33 @@ footer b{color:var(--gold-light)}
   .icon .ar{font-size:1.55rem}
   h1{font-size:1.18rem}
 }
+ /* قسم الهوية الموسمية المتبدلة - ميقات */
+.seasons-sec { margin-top: 28px; }
+.seasons-intro { text-align: center; color: #cfe5dc; font-size: 13.5px; line-height: 1.7; margin-bottom: 18px; }
+.season-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
+.s-tab { background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); color: #e6f2ed; padding: 7px 13px; border-radius: 20px; font-size: 12.5px; cursor: pointer; transition: 0.25s; font-family: inherit; }
+.s-tab.active, .s-tab:hover { background: linear-gradient(135deg, #d4af37, #b38b22); color: #062117; font-weight: bold; border-color: #f3d06b; }
+
+.season-stage { border-radius: 18px; padding: 22px 18px; border: 1.5px solid rgba(212,175,55,0.45); transition: all 0.4s ease; position: relative; overflow: hidden; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.season-stage h3 { font-size: 17px; margin: 0 0 8px; }
+.season-stage p { font-size: 13.5px; line-height: 1.75; margin: 0; opacity: 0.95; }
+.season-badge { display: inline-block; padding: 3px 12px; border-radius: 14px; font-size: 11.5px; font-weight: bold; margin-bottom: 10px; background: rgba(255,255,255,0.12); }
+
+/* ألوان الأوضاع الخمسة */
+.theme-emerald { background: radial-gradient(circle at top, #0d3d2b, #051b12); color: #f4fbf7; border-color: #d4af37; }
+.theme-shaban  { background: radial-gradient(circle at top, #173b6e, #0a1b36); color: #eef5ff; border-color: #8ec5fc; }
+.theme-ramadan { background: radial-gradient(circle at top, #272259, #100d2b); color: #fff8e7; border-color: #f6c453; }
+.theme-qadr    { background: radial-gradient(circle at top, #381d54, #180a26); color: #f3e8ff; border-color: #cbd5e1; }
+.theme-hajj    { background: radial-gradient(circle at top, #1c1a17, #090909); color: #fcf6e3; border-color: #e5b842; }
+
+.tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 18px; }
+.tech-card { background: rgba(6, 33, 23, 0.75); border: 1px solid rgba(212,175,55,0.28); border-radius: 14px; padding: 14px; }
+.tech-card h4 { color: #f3d06b; font-size: 14px; margin: 0 0 6px; }
+.tech-card p { color: #d5e8e0; font-size: 12.5px; line-height: 1.65; margin: 0; }
+
+.extra-list { background: rgba(212,175,55,0.07); border: 1px solid rgba(212,175,55,0.25); border-radius: 14px; padding: 14px 18px; margin-top: 16px; }
+.extra-list h4 { color: #f3d06b; font-size: 14.5px; margin: 0 0 10px; }
+.extra-list ul { margin: 0; padding-right: 18px; color: #e2f1eb; font-size: 13px; line-height: 1.8; } 
 </style>
 </head>
 <body>
@@ -296,8 +323,104 @@ footer b{color:var(--gold-light)}
     <div class="feat"><h3>🕋 تكبيرات الحج والإحرام والطواف</h3><p>تشغيل تلقائي ومجدول لتكبيرات الإحرام والطواف والعيدين وأيام التشريق مع زر للمعاينة الصوتية وخيار التكرار المستمر في الإعدادات</p></div>
     <div class="feat"><h3>🛡️ تجربة نظيفة 100%</h3><p>التطبيق خالٍ تماماً من الإعلانات المزعجة أو النوافذ المنبثقة أثناء الصلاة وقراءة القرآن الكريم</p></div>
   </div>
+  </div>
+<div class="sec seasons-sec">
+  <h2>✨ تجربة روحانية تتبدّل مع مواسم الخير</h2>
+  <p class="seasons-intro">
+    تحديث جذري يعيد ابتكار واجهة التطبيق لتتفاعل بصرياً وروحانياً مع أهم المواسم الإسلامية على مدار العام، بألوان مدروسة عالية التباين تضمن وضوح النصوص وسلاسة الاستخدام حتى على الهواتف الاقتصادية
+  </p>
+
+  <!-- أزرار المعاينة التفاعلية -->
+  <div class="season-tabs">
+    <button type="button" class="s-tab active" onclick="setSeason('emerald', this)">🕌 الزمردي المغربي</button>
+    <button type="button" class="s-tab" onclick="setSeason('shaban', this)">🌙 شهر شعبان</button>
+    <button type="button" class="s-tab" onclick="setSeason('ramadan', this)">🏮 شهر رمضان</button>
+    <button type="button" class="s-tab" onclick="setSeason('qadr', this)">✨ العشر الأواخر</button>
+    <button type="button" class="s-tab" onclick="setSeason('hajj', this)">🕋 ذو الحجة والحج</button>
+  </div>
+
+  <!-- بطاقة العرض التفاعلية -->
+  <div id="seasonStage" class="season-stage theme-emerald">
+    <span id="seasonBadge" class="season-badge">الهوية الأساسية طوال العام</span>
+    <h3 id="seasonTitle">🕌 الوضع العادي (الزمردي المغربي)</h3>
+    <p id="seasonDesc">أخضر زمردي داكن فاخر مع زخرفة زليج مغربي متكاملة الحواف، وإطارات جانبية مزدوجة تتوهج وتخفت بهدوء، ومئذنة أندلسية ثلاثية الأبعاد تزيّن البطاقة العلوية مع نجوم لطيفة</p>
+  </div>
+
+  <!-- كيف صُنعت هذه الأوضاع -->
+  <div class="tech-grid">
+    <div class="tech-card">
+      <h4>📐 رسم متّجهي مخصّص بدون صور ثقيلة</h4>
+      <p>جميع الزخارف (الزليج، الأقواس، الفوانيس، المئذنة، الكعبة المشرفة) مبرمجة بدقة هندسية متّجهية كاملة لوضوح مثالي دون زيادة حجم التطبيق</p>
+    </div>
+    <div class="tech-card">
+      <h4>⚡ توهج متنفّس بطبقات الرسوميات (GPU)</h4>
+      <p>حُفظت الزخارف المضيئة في طبقات رسومية مخصّصة تتغير شفافيتها بسلاسة عالية دون إعادة رسم البكسلات في كل إطار</p>
+    </div>
+    <div class="tech-card">
+      <h4>🔋 ساعة حركة موحّدة وصفر تباطؤ</h4>
+      <p>تعمل الإضاءات بنظام توقيت واحد متزامن وتتوقف تلقائياً عند فتح الإعدادات أو في الخلفية لحماية البطارية والحفاظ على أعلى سلاسة</p>
+    </div>
+    <div class="tech-card">
+      <h4>🗓️ تفعيل تلقائي ومعاينة فورية</h4>
+      <p>تتبدّل الأوضاع تلقائياً حسب التاريخ الهجري المعتمد لبلدك، مع أزرار معاينة داخل الإعدادات لتجربة كل موسم بضغطة واحدة</p>
     </div>
   </div>
+
+  <!-- مزايا التحديث الإضافية -->
+  <div class="extra-list">
+    <h4>🌟 مزايا ذكية إضافية في هذا الإصدار:</h4>
+    <ul>
+      <li><strong>إعداد ذكي بضغطة زر:</strong> وضع ميسّر مناسب لكبار السن لتفعيل الأذان والتنبيهات ومزامنة الشهر الهجري تلقائياً</li>
+      <li><strong>مرونة أذكار الخروج:</strong> متوقف افتراضياً مع أزرار سهلة لاختيار الساعة والدقائق وأوقات جاهزة بلمسة واحدة</li>
+      <li><strong>سلاسة فائقة:</strong> تمرير فوري وسريع داخل الإعدادات الكاملة والتنقل اللحظي بين التبويبات الخمسة</li>
+      <li><strong>موثوقية الأذان والبطارية:</strong> استقرار تام لصوت الأذان في الوضع الصامت مع توفير ذكي لطاقة البطارية</li>
+    </ul>
+  </div>
+</div>
+<script>
+const seasonsData = {
+  emerald: {
+    cls: 'theme-emerald',
+    badge: 'الهوية الأساسية طوال العام',
+    title: '🕌 الوضع العادي (الزمردي المغربي)',
+    desc: 'أخضر زمردي داكن فاخر مع زخرفة زليج مغربي متكاملة الحواف، وإطارات جانبية مزدوجة تتوهج وتخفت بهدوء، ومئذنة أندلسية ثلاثية الأبعاد تزيّن البطاقة العلوية مع نجوم لطيفة'
+  },
+  shaban: {
+    cls: 'theme-shaban',
+    badge: 'يتفعّل تلقائياً في شهر شعبان',
+    title: '🌙 وضع شهر شعبان (الياقوتي الهادئ)',
+    desc: 'أزرق ياقوتي ملكي بدرجات سماوية مريحة للعين مع تفاصيل ذهبية لؤلؤية وهلال وكوكبة نجوم ناعمة تمنح إحساساً بالسكينة والاستعداد لرمضان'
+  },
+  ramadan: {
+    cls: 'theme-ramadan',
+    badge: 'يتفعّل تلقائياً في شهر رمضان المبارك',
+    title: '🏮 وضع شهر رمضان المبارك',
+    desc: 'نيلي ليلي دافئ تتدلى فيه فوانيس رمضانية ثلاثية الأبعاد وزينة قمرية وهالة كهرمانية متلألئة على كامل خلفية التطبيق وأعلى البطاقات'
+  },
+  qadr: {
+    cls: 'theme-qadr',
+    badge: 'يتفعّل تلقائياً في العشر الأواخر',
+    title: '✨ وضع العشر الأواخر وليلة القدر',
+    desc: 'بنفسجي مخملي عميق بإضاءة فضية هادئة وتوهج مخفف بعناية للخشوع والراحة البصرية أثناء قيام الليل وقراءة القرآن الكريم'
+  },
+  hajj: {
+    cls: 'theme-hajj',
+    badge: 'يتفعّل تلقائياً في عشر ذي الحجة وأيام التشريق',
+    title: '🕋 وضع ذي الحجة وأيام الحج',
+    desc: 'أسود كسوة الكعبة المشرفة مطعّم بزخرفة هندسية ذهبية، ورواق الحرم بخمسة أقواس مضيئة، ومجسم ثلاثي الأبعاد للكعبة المشرفة بهالة ذهبية متنفّسة، مع تكبيرات الحرم والتلبية'
+  }
+};
+
+function setSeason(key, btn) {
+  document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const stage = document.getElementById('seasonStage');
+  stage.className = 'season-stage ' + seasonsData[key].cls;
+  document.getElementById('seasonBadge').textContent = seasonsData[key].badge;
+  document.getElementById('seasonTitle').textContent = seasonsData[key].title;
+  document.getElementById('seasonDesc').textContent = seasonsData[key].desc;
+}
+</script>
 
   <div class="sec">
     <h2>💬 رأيك وملاحظاتك تهمّنا</h2>
