@@ -5,242 +5,216 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ميقات (Miqat) — مواقيت الصلاة والقرآن الكريم</title>
 <meta property="og:title" content="ميقات (Miqat) — مواقيت الصلاة والقرآن الكريم">
-<meta property="og:description" content="تطبيق إسلامي مغربي أصيل: مواقيت الصلاة الدقيقة، القرآن الكريم، القبلة، والعد التنازلي لشعبان ورمضان.">
+<meta property="og:description" content="تطبيق إسلامي مغربي أصيل: مواقيت الصلاة الدقيقة، القرآن الكريم، القبلة، والعد التنازلي لشعبان ورمضان">
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 :root{
   --bg:#062117;
-  --bg-deep:#03140e;
-  --card:rgba(10, 49, 35, 0.78);
+  --bg-top:#0b3b29;
+  --bg-deep:#03120c;
+  --card:rgba(10, 49, 35, 0.84);
   --gold:#D4AF37;
   --gold-light:#F6DF8B;
   --gold-dark:#9E7B1C;
   --txt:#F8FAF9;
-  --muted:#BFD3CB;
-  --brd:rgba(212, 175, 55, 0.32);
+  --muted:#C5D8D0;
+  --brd:rgba(212, 175, 55, 0.35);
+  --glow:rgba(212, 175, 55, 0.18);
+}
+body.t-emerald{
+  --bg:#062117; --bg-top:#0c402d; --bg-deep:#03120c;
+  --card:rgba(10, 49, 35, 0.85);
+  --gold:#D4AF37; --gold-light:#F6DF8B; --gold-dark:#9E7B1C;
+  --txt:#F8FAF9; --muted:#C5D8D0; --brd:rgba(212, 175, 55, 0.36);
+  --glow:rgba(212, 175, 55, 0.20);
+}
+body.t-shaban{
+  --bg:#0a1d3a; --bg-top:#163b70; --bg-deep:#061124;
+  --card:rgba(16, 44, 84, 0.86);
+  --gold:#E2C068; --gold-light:#FFF0B8; --gold-dark:#A88632;
+  --txt:#F2F7FF; --muted:#C4D7F2; --brd:rgba(142, 197, 252, 0.38);
+  --glow:rgba(142, 197, 252, 0.22);
+}
+body.t-ramadan{
+  --bg:#120e2e; --bg-top:#28215c; --bg-deep:#09071a;
+  --card:rgba(30, 25, 71, 0.88);
+  --gold:#F5B942; --gold-light:#FFE299; --gold-dark:#B88018;
+  --txt:#FFFDF7; --muted:#DCD6F7; --brd:rgba(245, 185, 66, 0.42);
+  --glow:rgba(245, 185, 66, 0.24);
+}
+body.t-qadr{
+  --bg:#1a0b29; --bg-top:#361852; --bg-deep:#0e0517;
+  --card:rgba(42, 20, 64, 0.88);
+  --gold:#CBD5E1; --gold-light:#F8FAFC; --gold-dark:#94A3B8;
+  --txt:#FAF5FF; --muted:#E2D4F0; --brd:rgba(203, 213, 225, 0.38);
+  --glow:rgba(216, 180, 254, 0.22);
+}
+body.t-hajj{
+  --bg:#0d0c0a; --bg-top:#211d15; --bg-deep:#050504;
+  --card:rgba(26, 23, 18, 0.90);
+  --gold:#E5B842; --gold-light:#FCE39C; --gold-dark:#9E7614;
+  --txt:#FCF9F0; --muted:#DFD5BE; --brd:rgba(229, 184, 66, 0.45);
+  --glow:rgba(229, 184, 66, 0.22);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{
   font-family:'Cairo',sans-serif;
   background-color:var(--bg);
   color:var(--txt);
-  line-height:1.6;
+  line-height:1.65;
   min-height:100vh;
   position:relative;
   overflow-x:hidden;
+  transition:background-color .45s ease, color .35s ease;
 }
 .zellige-bg{
   position:fixed;
   inset:0;
   z-index:-1;
-  background-color:#062117;
+  background-color:var(--bg);
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 60%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23D4AF37' stroke-opacity='0.22' stroke-width='1'><polygon points='40,4 50,30 76,40 50,50 40,76 30,50 4,40 30,30'/><rect x='18' y='18' width='44' height='44'/><rect x='18' y='18' width='44' height='44' transform='rotate(45 40 40)'/><polygon points='40,24 45,35 56,40 45,45 40,56 35,45 24,40 35,35' stroke-opacity='0.35'/><circle cx='40' cy='40' r='3' fill='%23D4AF37' fill-opacity='0.25'/><path d='M0,0 L18,18 M80,0 L62,18 M0,80 L18,62 M80,80 L62,62'/></g></svg>"),
-    linear-gradient(180deg, #082b1e 0%, #051c13 55%, #03120c 100%);
-  background-size: 100% 100%, 80px 80px, 100% 100%;
-  background-repeat: no-repeat, repeat, no-repeat;
+    radial-gradient(circle at 50% 0%, var(--glow) 0%, transparent 62%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23D4AF37' stroke-opacity='0.20' stroke-width='1'><polygon points='40,4 50,30 76,40 50,50 40,76 30,50 4,40 30,30'/><rect x='18' y='18' width='44' height='44'/><rect x='18' y='18' width='44' height='44' transform='rotate(45 40 40)'/><polygon points='40,24 45,35 56,40 45,45 40,56 35,45 24,40 35,35' stroke-opacity='0.32'/><circle cx='40' cy='40' r='3' fill='%23D4AF37' fill-opacity='0.22'/><path d='M0,0 L18,18 M80,0 L62,18 M0,80 L18,62 M80,80 L62,62'/></g></svg>"),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 55%, var(--bg-deep) 100%);
+  background-size:100% 100%, 80px 80px, 100% 100%;
+  background-repeat:no-repeat, repeat, no-repeat;
+  transition:background .45s ease;
 }
 .wrap{max-width:900px;margin:0 auto;padding:12px 14px 48px}
 .top-bar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  padding:8px 12px;
-  background:rgba(4, 24, 17, 0.85);
-  border:1px solid var(--brd);
-  border-radius:14px;
-  backdrop-filter:blur(10px);
-  font-size:.82rem;
-  margin-bottom:10px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:9px 13px;background:var(--card);border:1px solid var(--brd);
+  border-radius:14px;backdrop-filter:blur(10px);font-size:.82rem;margin-bottom:10px;
 }
 .top-bar b{color:var(--gold-light);font-weight:800}
 .badge{
-  background:linear-gradient(135deg, rgba(212,175,55,.2), rgba(212,175,55,.08));
-  border:1px solid var(--brd);
-  color:var(--gold-light);
-  padding:2px 10px;
-  border-radius:99px;
-  font-size:.73rem;
-  font-weight:700;
-  white-space:nowrap;
+  background:rgba(255,255,255,.07);border:1px solid var(--brd);
+  color:var(--gold-light);padding:2px 10px;border-radius:99px;
+  font-size:.73rem;font-weight:700;white-space:nowrap;
+}
+.theme-switcher{
+  background:var(--card);border:1px solid var(--brd);border-radius:15px;
+  padding:10px 12px;margin-bottom:12px;backdrop-filter:blur(10px);
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+}
+.theme-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.78rem;color:var(--gold-light);font-weight:800;margin-bottom:8px;
+}
+.theme-head span{font-size:.72rem;color:var(--muted);font-weight:600}
+.theme-btns{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+.theme-btns::-webkit-scrollbar{display:none}
+.t-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  padding:6px 12px;border-radius:99px;border:1px solid var(--brd);
+  background:rgba(0,0,0,.28);color:var(--txt);font-family:'Cairo',sans-serif;
+  font-size:.77rem;font-weight:700;cursor:pointer;transition:.25s ease;
+}
+.t-btn:hover{border-color:var(--gold-light);transform:translateY(-1px)}
+.t-btn.active{
+  background:linear-gradient(135deg, var(--gold-light), var(--gold));
+  color:#08120e;font-weight:900;border-color:var(--gold-light);
+  box-shadow:0 4px 14px var(--glow);
 }
 .date-box{
-  background:linear-gradient(145deg, rgba(12, 56, 40, 0.88), rgba(5, 28, 20, 0.94));
-  border:1px solid var(--brd);
-  border-radius:14px;
-  padding:9px 12px;
-  margin-bottom:12px;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  box-shadow:0 8px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06);
+  background:var(--card);border:1px solid var(--brd);border-radius:14px;
+  padding:9px 12px;margin-bottom:12px;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:8px;
+  box-shadow:0 8px 24px rgba(0,0,0,.28);backdrop-filter:blur(10px);
 }
 .dual{font-weight:800;font-size:.85rem;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .dual span.h{color:var(--gold-light)}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
 .pill{
-  background:rgba(212,175,55,.13);
-  border:1px solid rgba(212,175,55,.28);
-  padding:3px 10px;
-  border-radius:99px;
-  font-size:.76rem;
-  font-weight:700;
+  background:rgba(255,255,255,.07);border:1px solid var(--brd);
+  padding:3px 10px;border-radius:99px;font-size:.76rem;font-weight:700;
 }
 .pill b{color:var(--gold-light)}
 .hero-card{
-  background:linear-gradient(160deg, rgba(13, 62, 44, 0.9) 0%, rgba(6, 33, 23, 0.96) 100%);
-  border:1px solid rgba(212, 175, 55, 0.45);
-  border-radius:22px;
-  padding:18px;
-  box-shadow:0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(246, 223, 139, 0.18);
-  backdrop-filter:blur(12px);
+  background:var(--card);border:1.5px solid var(--brd);border-radius:22px;
+  padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.42);backdrop-filter:blur(12px);
+  transition:background .4s ease, border-color .4s ease;
 }
 .hero-head{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center}
 .icon{
-  width:84px;
-  height:84px;
-  border-radius:20px;
-  background:linear-gradient(145deg, #0b4430, #041d14);
-  border:2px solid var(--gold);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 18px rgba(212,175,55,.25), inset 0 2px 4px rgba(246,223,139,.25);
-  position:relative;
+  width:84px;height:84px;border-radius:20px;
+  background:linear-gradient(145deg, var(--bg-top), var(--bg-deep));
+  border:2px solid var(--gold);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 18px var(--glow);position:relative;
 }
-.icon::after{content:"";position:absolute;inset:4px;border-radius:14px;border:1px solid rgba(212,175,55,.28);pointer-events:none}
-.icon .ar{font-family:'Amiri',serif;font-size:1.75rem;color:var(--gold-light);line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+.icon::after{content:"";position:absolute;inset:4px;border-radius:14px;border:1px solid var(--brd);pointer-events:none}
+.icon .ar{font-family:'Amiri',serif;font-size:1.75rem;color:var(--gold-light);line-height:1}
 .icon .en{font-size:.6rem;letter-spacing:2.5px;color:var(--muted);margin-top:2px;font-weight:700}
-h1{font-size:1.32rem;font-weight:900;line-height:1.35;color:#fff}
+h1{font-size:1.3rem;font-weight:900;line-height:1.35;color:#fff}
 .dev{color:var(--gold-light);font-weight:700;font-size:.86rem;margin-top:2px}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.tag{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.16);padding:2px 8px;border-radius:7px;font-size:.72rem;color:var(--muted)}
+.tag{background:rgba(255,255,255,.06);border:1px solid var(--brd);padding:2px 8px;border-radius:7px;font-size:.72rem;color:var(--muted)}
 .stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:6px;
-  margin:14px 0;
-  text-align:center;
-  background:rgba(3, 20, 14, 0.55);
-  border-radius:14px;
-  padding:9px 6px;
-  border:1px solid rgba(212,175,55,.18);
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;
+  text-align:center;background:rgba(0,0,0,.28);border-radius:14px;
+  padding:9px 6px;border:1px solid var(--brd);
 }
 .stats b{display:block;color:var(--gold-light);font-size:.94rem}
 .stats span{font-size:.7rem;color:var(--muted)}
 .cta{text-align:center;margin-top:6px}
 .btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:100%;
-  max-width:460px;
-  padding:15px 22px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;max-width:460px;padding:15px 22px;
   background:linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
-  color:#041a12;
-  font-weight:900;
-  font-size:1.08rem;
-  border-radius:15px;
-  text-decoration:none;
-  box-shadow:0 10px 26px rgba(212,175,55,.35), inset 0 1px 0 rgba(255,255,255,.55);
-  transition:transform .18s ease, box-shadow .18s ease;
+  color:#08120e;font-weight:900;font-size:1.08rem;border-radius:15px;
+  text-decoration:none;box-shadow:0 10px 26px var(--glow);transition:transform .18s ease;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(212,175,55,.45)}
-.note{font-size:.76rem;color:var(--muted);margin-top:7px}
-.ad{
-  margin:16px auto;
-  padding:6px;
-  text-align:center;
-  background:rgba(4, 24, 17, 0.55);
-  border:1px dashed rgba(212,175,55,.24);
-  border-radius:12px;
-  min-height:64px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
+.btn:hover{transform:translateY(-2px)}
+.ver-row{margin-top:11px;font-size:.82rem;color:var(--muted)}
+.ver-badge{
+  background:rgba(255,255,255,.08);color:var(--gold-light);border:1px solid var(--brd);
+  padding:2px 10px;border-radius:99px;font-weight:800;font-size:.76rem;margin-left:6px;
 }
-.ad small{font-size:.66rem;color:#84a397}
+.warn-box{
+  margin-top:11px;background:rgba(0,0,0,.25);border:1px dashed var(--brd);
+  border-radius:12px;padding:9px 12px;font-size:.78rem;color:var(--gold-light);line-height:1.6;
+}
 .sec{margin-top:26px}
 .sec h2{font-size:1.15rem;font-weight:800;color:var(--gold-light);margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
-.phone{flex:0 0 192px;background:linear-gradient(180deg, #0b1612, #050b09);border:2px solid rgba(212,175,55,.35);border-radius:24px;padding:7px;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.4)}
-.notch{width:48px;height:6px;background:#192b24;border-radius:99px;margin:0 auto 6px}
-.scr{aspect-ratio:9/19;border-radius:15px;overflow:hidden;background:#062117;display:flex;align-items:center;justify-content:center;font-size:.76rem;color:var(--muted);padding:6px}
+.phone{flex:0 0 192px;background:rgba(0,0,0,.45);border:2px solid var(--brd);border-radius:24px;padding:7px;text-align:center;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+.notch{width:48px;height:6px;background:rgba(255,255,255,.15);border-radius:99px;margin:0 auto 6px}
+.scr{aspect-ratio:9/19;border-radius:15px;overflow:hidden;background:var(--bg-deep);display:flex;align-items:center;justify-content:center;font-size:.76rem;color:var(--muted)}
 .scr img{width:100%;height:100%;object-fit:cover;border-radius:11px}
-.cap{margin-top:7px;font-size:.76rem;font-weight:700;color:var(--gold-light)}
+.cap{margin-top:7px;font-size:.75rem;font-weight:700;color:var(--gold-light);line-height:1.45}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.box{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:15px;box-shadow:0 10px 24px rgba(0,0,0,.28);backdrop-filter:blur(8px)}
-.mbadge{display:inline-block;background:linear-gradient(135deg, var(--gold-light), var(--gold));color:#041a12;font-weight:800;font-size:.74rem;padding:2px 10px;border-radius:99px;margin-bottom:7px}
-.box h3{font-size:1rem;margin-bottom:9px;color:#fff}
-.step{display:flex;gap:9px;align-items:flex-start;background:rgba(3, 20, 14, 0.55);border:1px solid rgba(212,175,55,.12);border-radius:11px;padding:9px;margin-bottom:7px;font-size:.84rem}
-.step:last-child{margin-bottom:0}
-.step i{font-style:normal;font-size:1.15rem}
-.step b{color:var(--gold-light)}
-.feat{background:var(--card);border:1px solid rgba(212,175,55,.22);border-radius:15px;padding:14px;box-shadow:0 8px 20px rgba(0,0,0,.22);backdrop-filter:blur(8px)}
-.feat h3{color:var(--gold-light);font-size:.95rem;margin-bottom:4px}
-.feat p{font-size:.83rem;color:var(--muted)}
-.fbox{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:16px;box-shadow:0 12px 28px rgba(0,0,0,.3);backdrop-filter:blur(8px)}
-.fg{margin-bottom:11px}
-.fg label{display:block;font-size:.84rem;color:var(--gold-light);margin-bottom:4px;font-weight:700}
-.fc{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--brd);background:rgba(3, 20, 14, 0.85);color:#fff;font-family:'Cairo',sans-serif}
-.fc:focus{outline:none;border-color:var(--gold-light)}
-.sbtn{background:linear-gradient(135deg, var(--gold-light), var(--gold));color:#041a12;font-weight:800;border:none;padding:11px 24px;border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif;box-shadow:0 6px 16px rgba(212,175,55,.25)}
-footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--brd);text-align:center;font-size:.82rem;color:var(--muted)}
-footer b{color:var(--gold-light)}
-@media (max-width:600px){
-  .date-box{justify-content:center;text-align:center}
-  .dual{justify-content:center}
-  .pills{justify-content:center}
-  .hero-head{grid-template-columns:74px 1fr;gap:12px}
-  .icon{width:74px;height:74px}
-  .icon .ar{font-size:1.55rem}
-  h1{font-size:1.18rem}
+.box,.feat,.fbox{
+  background:var(--card);border:1px solid var(--brd);border-radius:18px;
+  padding:15px;box-shadow:0 10px 24px rgba(0,0,0,.28);backdrop-filter:blur(10px);
+  transition:background .4s ease, border-color .4s ease;
 }
- /* قسم الهوية الموسمية المتبدلة - ميقات */
-.seasons-sec { margin-top: 28px; }
-.seasons-intro { text-align: center; color: #cfe5dc; font-size: 13.5px; line-height: 1.7; margin-bottom: 18px; }
-.season-tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 16px; }
-.s-tab { background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); color: #e6f2ed; padding: 7px 13px; border-radius: 20px; font-size: 12.5px; cursor: pointer; transition: 0.25s; font-family: inherit; }
-.s-tab.active, .s-tab:hover { background: linear-gradient(135deg, #d4af37, #b38b22); color: #062117; font-weight: bold; border-color: #f3d06b; }
-
-.season-stage { border-radius: 18px; padding: 22px 18px; border: 1.5px solid rgba(212,175,55,0.45); transition: all 0.4s ease; position: relative; overflow: hidden; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
-.season-stage h3 { font-size: 17px; margin: 0 0 8px; }
-.season-stage p { font-size: 13.5px; line-height: 1.75; margin: 0; opacity: 0.95; }
-.season-badge { display: inline-block; padding: 3px 12px; border-radius: 14px; font-size: 11.5px; font-weight: bold; margin-bottom: 10px; background: rgba(255,255,255,0.12); }
-
-/* ألوان الأوضاع الخمسة */
-.theme-emerald { background: radial-gradient(circle at top, #0d3d2b, #051b12); color: #f4fbf7; border-color: #d4af37; }
-.theme-shaban  { background: radial-gradient(circle at top, #173b6e, #0a1b36); color: #eef5ff; border-color: #8ec5fc; }
-.theme-ramadan { background: radial-gradient(circle at top, #272259, #100d2b); color: #fff8e7; border-color: #f6c453; }
-.theme-qadr    { background: radial-gradient(circle at top, #381d54, #180a26); color: #f3e8ff; border-color: #cbd5e1; }
-.theme-hajj    { background: radial-gradient(circle at top, #1c1a17, #090909); color: #fcf6e3; border-color: #e5b842; }
-
-.tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 18px; }
-.tech-card { background: rgba(6, 33, 23, 0.75); border: 1px solid rgba(212,175,55,0.28); border-radius: 14px; padding: 14px; }
-.tech-card h4 { color: #f3d06b; font-size: 14px; margin: 0 0 6px; }
-.tech-card p { color: #d5e8e0; font-size: 12.5px; line-height: 1.65; margin: 0; }
-
-.extra-list { background: rgba(212,175,55,0.07); border: 1px solid rgba(212,175,55,0.25); border-radius: 14px; padding: 14px 18px; margin-top: 16px; }
-.extra-list h4 { color: #f3d06b; font-size: 14.5px; margin: 0 0 10px; }
-.extra-list ul { margin: 0; padding-right: 18px; color: #e2f1eb; font-size: 13px; line-height: 1.8; } 
-</style>
-</head>
-<body>
+.mbadge{display:inline-block;background:linear-gradient(135deg, var(--gold-light), var(--gold));color:#08120e;font-weight:800;font-size:.74rem;padding:2px 10px;border-radius:99px;margin-bottom:7px}
+.box h3{font-size:1rem;margin-bottom:9px;color:#fff}
+.step{display:flex;gap:9px;align-items:flex-start;background:rgba(0,0,0,.26);border:1px solid var(--brd);border-radius:11px;padding:9px;margin-bottom:7px;font-size:.84rem}
+<body class="t-emerald">
 <div class="zellige-bg"></div>
 <div class="wrap">
   <div class="top-bar">
     <b>🕌 بوابة التحميل الرسمية — ميقات</b>
     <span class="badge">✓ آمن وخالٍ من الإعلانات</span>
+  </div>
+
+  <!-- شريط أزرار تغيير مظهر الموقع بالكامل كالتطبيق -->
+  <div class="theme-switcher">
+    <div class="theme-head">
+      <div>🎨 معاينة الأوضاع الموسمية للتطبيق</div>
+      <span>اختر موسماً لتغيير مظهر الموقع بالكامل</span>
+    </div>
+    <div class="theme-btns">
+      <button type="button" class="t-btn active" onclick="applyAppTheme('emerald', this)">🕌 الزمردي المغربي</button>
+      <button type="button" class="t-btn" onclick="applyAppTheme('shaban', this)">🌙 شهر شعبان</button>
+      <button type="button" class="t-btn" onclick="applyAppTheme('ramadan', this)">🏮 شهر رمضان</button>
+      <button type="button" class="t-btn" onclick="applyAppTheme('qadr', this)">✨ العشر الأواخر</button>
+      <button type="button" class="t-btn" onclick="applyAppTheme('hajj', this)">🕋 ذو الحجة والحج</button>
+    </div>
   </div>
 
   <div class="date-box" id="dw">
@@ -270,25 +244,26 @@ footer b{color:var(--gold-light)}
     </div>
 
     <div class="cta">
-      <a id="dlBtn" href="#" class="btn">⬇ تحميل التطبيق مباشرة (APK)</a><script>document.getElementById('dlBtn').href = ['https:/', 'github.com', 'MoneimIQ', 'miqat', 'releases', 'latest', 'download', 'Miqat.apk'].join('/');</script>
-      <div style="margin-top:12px; font-size:13px; color:#d4e8df; text-align:center;">
-  <span style="background:rgba(212,175,55,0.18); color:#f3d06b; border:1px solid rgba(212,175,55,0.45); padding:3px 10px; border-radius:20px; font-weight:bold; font-size:12px; margin-left:6px;">🆕 الإصدار V1.4.2.0</span>
-  <span>رسمي مباشر من المطوّر • خفيف وسريع</span>
-</div>
-
-<div style="margin-top:12px; background:rgba(212,175,55,0.1); border:1px dashed rgba(212,175,55,0.4); border-radius:12px; padding:10px 14px; font-size:12.5px; color:#f3e5ab; line-height:1.6; text-align:center;">
-  ⚠️ <strong>تنبيه لمستخدمي النسخ السابقة:</strong> يُرجى حذف النسخة القديمة من هاتفك أولاً قبل تثبيت الإصدار الجديد <strong>V1.4.2.0</strong> لضمان عمل كافة الميزات والتنبيهات بكفاءة
-</div>
+      <a id="dlBtn" href="#" class="btn">⬇ تحميل التطبيق مباشرة (APK)</a>
+      <script>document.getElementById('dlBtn').href = ['https:/', 'github.com', 'MoneimIQ', 'miqat', 'releases', 'latest', 'download', 'Miqat.apk'].join('/');</script>
+      <div class="ver-row">
+        <span class="ver-badge">🆕 الإصدار V1.4.2.0</span>
+        <span>رسمي مباشر من المطوّر • خفيف وسريع</span>
+      </div>
+      <div class="warn-box">
+        ⚠️ <strong>تنبيه لمستخدمي النسخ السابقة:</strong> يُرجى حذف النسخة القديمة من هاتفك أولاً قبل تثبيت الإصدار الجديد <strong>V1.4.2.0</strong> لضمان عمل كافة الميزات والتنبيهات بكفاءة
+      </div>
+    </div>
   </div>
 
   <div class="sec">
     <h2>📱 لقطات من داخل التطبيق</h2>
     <div class="scroll">
-      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen1_151731937370597.jpg" alt="مواقيت الصلاة" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen1.jpg'"></div><div class="cap">مواقيت الصلاة والعدّ التنازلي واتجاه القبلة والسبحة والأذكار مع الأحاديث المتجددة وإعدادات التوقيت الذكي</div></div>
-      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen2_151750077862782.jpg" alt="القرآن الكريم" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen2.jpg'"></div><div class="cap">تلاوة القرآن الكريم بخط واضح مع التمرير التلقائي وحفظ موضع القراءة وتغيير القارئ لكل سورة</div></div>
-      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen3_151773212149757.jpg" alt="القبلة والأذكار" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen3.jpg'"></div><div class="cap">الاستماع للقرآن الكريم كاملاً برواية حفص وبأعلى جودة لأشهر القراء مع إمكانية التحميل والتشغيل في الخلفية</div></div>
-      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen4_151786267726318.jpg" alt="السبحة والتقويم" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen4.jpg'"></div><div class="cap">حصن المسلم والأذكار الصوتية التلقائية بصوت الشيخ حمد الدريهم مع السبحة التفاعلية والأدعية النبوية</div></div>
-      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen5_151798029016941.jpg" alt="الإعدادات والتنبيهات" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen5.jpg'"></div><div class="cap">التقويم الهجري الذكي وتنبيهات الصيام والأعياد وتكبيرات الحج تلقائياً مع حاسبة الزكاة الفورية</div></div>
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen1_151731937370597.jpg" alt="مواقيت الصلاة" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen1.jpg'"></div><div class="cap">مواقيت الصلاة والعدّ التنازلي واتجاه القبلة والأذكار والأحاديث المتجددة</div></div>
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen2_151750077862782.jpg" alt="القرآن الكريم" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen2.jpg'"></div><div class="cap">تلاوة القرآن الكريم بخط واضح مع التمرير التلقائي وحفظ موضع القراءة</div></div>
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen3_151773212149757.jpg" alt="التلاوات الصوتية" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen3.jpg'"></div><div class="cap">الاستماع للقرآن الكريم برواية حفص لأشهر القراء مع التحميل والتشغيل بالخلفية</div></div>
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen4_151786267726318.jpg" alt="الأذكار والسبحة" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen4.jpg'"></div><div class="cap">حصن المسلم والأذكار الصوتية التلقائية بصوت الشيخ حمد الدريهم والسبحة الذكية</div></div>
+      <div class="phone"><div class="notch"></div><div class="scr"><img src="screen5_151798029016941.jpg" alt="التقويم والزكاة" onerror="this.style.display='none';this.parentElement.innerHTML='ارفع صورة<br>screen5.jpg'"></div><div class="cap">التقويم الهجري الذكي وتنبيهات الصيام وتكبيرات الحج وحاسبة الزكاة الفورية</div></div>
     </div>
   </div>
 
@@ -313,114 +288,21 @@ footer b{color:var(--gold-light)}
   </div>
 
   <div class="sec">
-  <h2>✨ لماذا يتفوّق «ميقات» على باقي التطبيقات؟</h2>
-  <div class="grid">
-    <div class="feat"><h3>🇲🇦 دقة فائقة للمغرب والعالم</h3><p>تحديد تلقائي للموقع عبر GPS ومزامنة ذكية للتقويم الهجري وثبوت الأهلة مع زر يدوي للتوقيت (0 / +1 ساعة)</p></div>
-    <div class="feat"><h3>📖 مصحف وتلاوات خاشعة</h3><p>استمع للقرآن الكريم في الخلفية بأعذب الأصوات مع شريط إشعارات مخصص بهوية ميقات الزمردية والذهبية</p></div>
-    <div class="feat"><h3>🧭 بوصلة القبلة والأحاديث المتجددة</h3><p>تحديد اتجاه الكعبة بدقة وسلاسة فائقة مع بطاقة للأحاديث النبوية المتجددة وعدّ تنازلي للصلوات</p></div>
-    <div class="feat"><h3>📿 الأذكار الصوتية وحاسبة الزكاة</h3><p>أذكار الصباح والمساء والنوم تلقائياً بصوت الشيخ حمد الدريهم مع سبحة تفاعلية وحاسبة ذكية للزكاة</p></div>
-    <div class="feat"><h3>🔔 إشعارات ذكية لصيام السنة</h3><p>تذكير استباقي وتلقائي لصيام الإثنين والخميس والأيام البيض وقدوم شعبان ورمضان والأعياد بدون إنترنت</p></div>
-    <div class="feat"><h3>🕋 تكبيرات الحج والإحرام والطواف</h3><p>تشغيل تلقائي ومجدول لتكبيرات الإحرام والطواف والعيدين وأيام التشريق مع زر للمعاينة الصوتية وخيار التكرار المستمر في الإعدادات</p></div>
-    <div class="feat"><h3>🛡️ تجربة نظيفة 100%</h3><p>التطبيق خالٍ تماماً من الإعلانات المزعجة أو النوافذ المنبثقة أثناء الصلاة وقراءة القرآن الكريم</p></div>
-  </div>
-  </div>
-<div class="sec seasons-sec">
-  <h2>✨ تجربة روحانية تتبدّل مع مواسم الخير</h2>
-  <p class="seasons-intro">
-    تحديث جذري يعيد ابتكار واجهة التطبيق لتتفاعل بصرياً وروحانياً مع أهم المواسم الإسلامية على مدار العام، بألوان مدروسة عالية التباين تضمن وضوح النصوص وسلاسة الاستخدام حتى على الهواتف الاقتصادية
-  </p>
-
-  <!-- أزرار المعاينة التفاعلية -->
-  <div class="season-tabs">
-    <button type="button" class="s-tab active" onclick="setSeason('emerald', this)">🕌 الزمردي المغربي</button>
-    <button type="button" class="s-tab" onclick="setSeason('shaban', this)">🌙 شهر شعبان</button>
-    <button type="button" class="s-tab" onclick="setSeason('ramadan', this)">🏮 شهر رمضان</button>
-    <button type="button" class="s-tab" onclick="setSeason('qadr', this)">✨ العشر الأواخر</button>
-    <button type="button" class="s-tab" onclick="setSeason('hajj', this)">🕋 ذو الحجة والحج</button>
-  </div>
-
-  <!-- بطاقة العرض التفاعلية -->
-  <div id="seasonStage" class="season-stage theme-emerald">
-    <span id="seasonBadge" class="season-badge">الهوية الأساسية طوال العام</span>
-    <h3 id="seasonTitle">🕌 الوضع العادي (الزمردي المغربي)</h3>
-    <p id="seasonDesc">أخضر زمردي داكن فاخر مع زخرفة زليج مغربي متكاملة الحواف، وإطارات جانبية مزدوجة تتوهج وتخفت بهدوء، ومئذنة أندلسية ثلاثية الأبعاد تزيّن البطاقة العلوية مع نجوم لطيفة</p>
-  </div>
-
-  <!-- كيف صُنعت هذه الأوضاع -->
-  <div class="tech-grid">
-    <div class="tech-card">
-      <h4>📐 رسم متّجهي مخصّص بدون صور ثقيلة</h4>
-      <p>جميع الزخارف (الزليج، الأقواس، الفوانيس، المئذنة، الكعبة المشرفة) مبرمجة بدقة هندسية متّجهية كاملة لوضوح مثالي دون زيادة حجم التطبيق</p>
+    <h2>✨ لماذا يتفوّق «ميقات» على باقي التطبيقات؟</h2>
+    <div id="seasonBanner" class="season-info">
+      <h3 id="sTitle">🕌 الوضع العادي (الزمردي المغربي)</h3>
+      <p id="sDesc">أخضر زمردي داكن فاخر مع زخرفة زليج مغربي ومئذنة أندلسية ثلاثية الأبعاد، يتبدّل تلقائياً في التطبيق حسب المواسم الإسلامية</p>
     </div>
-    <div class="tech-card">
-      <h4>⚡ توهج متنفّس بطبقات الرسوميات (GPU)</h4>
-      <p>حُفظت الزخارف المضيئة في طبقات رسومية مخصّصة تتغير شفافيتها بسلاسة عالية دون إعادة رسم البكسلات في كل إطار</p>
-    </div>
-    <div class="tech-card">
-      <h4>🔋 ساعة حركة موحّدة وصفر تباطؤ</h4>
-      <p>تعمل الإضاءات بنظام توقيت واحد متزامن وتتوقف تلقائياً عند فتح الإعدادات أو في الخلفية لحماية البطارية والحفاظ على أعلى سلاسة</p>
-    </div>
-    <div class="tech-card">
-      <h4>🗓️ تفعيل تلقائي ومعاينة فورية</h4>
-      <p>تتبدّل الأوضاع تلقائياً حسب التاريخ الهجري المعتمد لبلدك، مع أزرار معاينة داخل الإعدادات لتجربة كل موسم بضغطة واحدة</p>
+    <div class="grid">
+      <div class="feat"><h3>🎨 هوية موسمية متبدلة (GPU)</h3><p>واجهة تتبدّل تلقائياً في شعبان ورمضان والعشر الأواخر وذي الحجة برسم متّجهي خفيف وصفر تباطؤ حتى على الهواتف الاقتصادية</p></div>
+      <div class="feat"><h3>👴 إعداد ذكي لكبار السن</h3><p>ضبط تلقائي بضغطة زر واحدة لتفعيل الأذان والتنبيهات ومزامنة الشهر الهجري بدون أي تعقيد</p></div>
+      <div class="feat"><h3>🇲🇦 دقة فائقة للمغرب والعالم</h3><p>تحديد تلقائي للموقع عبر GPS ومزامنة ذكية للتقويم الهجري وثبوت الأهلة مع زر يدوي للتوقيت (0 / +1 ساعة)</p></div>
+      <div class="feat"><h3>📖 مصحف وتلاوات خاشعة</h3><p>استمع للقرآن الكريم في الخلفية بأعذب الأصوات مع شريط إشعارات مخصص بهوية ميقات</p></div>
+      <div class="feat"><h3>📿 الأذكار الصوتية وحاسبة الزكاة</h3><p>أذكار الصباح والمساء والخروج والنوم تلقائياً بصوت الشيخ حمد الدريهم مع سبحة تفاعلية وحاسبة ذكية للزكاة</p></div>
+      <div class="feat"><h3>🕋 تكبيرات الحج وصيام السنة</h3><p>تشغيل مجدول لتكبيرات الإحرام والطواف والعيدين مع زر معاينة صوتية وتذكير استباقي لصيام الإثنين والخميس والأيام البيض</p></div>
+      <div class="feat"><h3>🛡️ تجربة نظيفة 100%</h3><p>التطبيق خالٍ تماماً من الإعلانات المزعجة أو النوافذ المنبثقة أثناء الصلاة وقراءة القرآن الكريم</p></div>
     </div>
   </div>
-
-  <!-- مزايا التحديث الإضافية -->
-  <div class="extra-list">
-    <h4>🌟 مزايا ذكية إضافية في هذا الإصدار:</h4>
-    <ul>
-      <li><strong>إعداد ذكي بضغطة زر:</strong> وضع ميسّر مناسب لكبار السن لتفعيل الأذان والتنبيهات ومزامنة الشهر الهجري تلقائياً</li>
-      <li><strong>مرونة أذكار الخروج:</strong> متوقف افتراضياً مع أزرار سهلة لاختيار الساعة والدقائق وأوقات جاهزة بلمسة واحدة</li>
-      <li><strong>سلاسة فائقة:</strong> تمرير فوري وسريع داخل الإعدادات الكاملة والتنقل اللحظي بين التبويبات الخمسة</li>
-      <li><strong>موثوقية الأذان والبطارية:</strong> استقرار تام لصوت الأذان في الوضع الصامت مع توفير ذكي لطاقة البطارية</li>
-    </ul>
-  </div>
-</div>
-<script>
-const seasonsData = {
-  emerald: {
-    cls: 'theme-emerald',
-    badge: 'الهوية الأساسية طوال العام',
-    title: '🕌 الوضع العادي (الزمردي المغربي)',
-    desc: 'أخضر زمردي داكن فاخر مع زخرفة زليج مغربي متكاملة الحواف، وإطارات جانبية مزدوجة تتوهج وتخفت بهدوء، ومئذنة أندلسية ثلاثية الأبعاد تزيّن البطاقة العلوية مع نجوم لطيفة'
-  },
-  shaban: {
-    cls: 'theme-shaban',
-    badge: 'يتفعّل تلقائياً في شهر شعبان',
-    title: '🌙 وضع شهر شعبان (الياقوتي الهادئ)',
-    desc: 'أزرق ياقوتي ملكي بدرجات سماوية مريحة للعين مع تفاصيل ذهبية لؤلؤية وهلال وكوكبة نجوم ناعمة تمنح إحساساً بالسكينة والاستعداد لرمضان'
-  },
-  ramadan: {
-    cls: 'theme-ramadan',
-    badge: 'يتفعّل تلقائياً في شهر رمضان المبارك',
-    title: '🏮 وضع شهر رمضان المبارك',
-    desc: 'نيلي ليلي دافئ تتدلى فيه فوانيس رمضانية ثلاثية الأبعاد وزينة قمرية وهالة كهرمانية متلألئة على كامل خلفية التطبيق وأعلى البطاقات'
-  },
-  qadr: {
-    cls: 'theme-qadr',
-    badge: 'يتفعّل تلقائياً في العشر الأواخر',
-    title: '✨ وضع العشر الأواخر وليلة القدر',
-    desc: 'بنفسجي مخملي عميق بإضاءة فضية هادئة وتوهج مخفف بعناية للخشوع والراحة البصرية أثناء قيام الليل وقراءة القرآن الكريم'
-  },
-  hajj: {
-    cls: 'theme-hajj',
-    badge: 'يتفعّل تلقائياً في عشر ذي الحجة وأيام التشريق',
-    title: '🕋 وضع ذي الحجة وأيام الحج',
-    desc: 'أسود كسوة الكعبة المشرفة مطعّم بزخرفة هندسية ذهبية، ورواق الحرم بخمسة أقواس مضيئة، ومجسم ثلاثي الأبعاد للكعبة المشرفة بهالة ذهبية متنفّسة، مع تكبيرات الحرم والتلبية'
-  }
-};
-
-function setSeason(key, btn) {
-  document.querySelectorAll('.s-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const stage = document.getElementById('seasonStage');
-  stage.className = 'season-stage ' + seasonsData[key].cls;
-  document.getElementById('seasonBadge').textContent = seasonsData[key].badge;
-  document.getElementById('seasonTitle').textContent = seasonsData[key].title;
-  document.getElementById('seasonDesc').textContent = seasonsData[key].desc;
-}
-</script>
 
   <div class="sec">
     <h2>💬 رأيك وملاحظاتك تهمّنا</h2>
@@ -431,10 +313,10 @@ function setSeason(key, btn) {
         <div class="fg"><label>رسالتك للمطوّر</label><textarea name="message" rows="3" class="fc" dir="auto" required placeholder="اكتب اقتراحك أو ملاحظتك هنا..."></textarea></div>
         <button type="submit" id="miqat-submit" class="sbtn" data-fs-submit-btn>إرسال الملاحظة ✉️</button>
       </form>
-      <div id="miqat-thanks" style="display:none; text-align:center; padding:25px 10px; color:#F6DF8B;">
+      <div id="miqat-thanks" style="display:none; text-align:center; padding:25px 10px; color:var(--gold-light);">
         <div style="font-size:36px; margin-bottom:8px;">✅</div>
         <h3 style="margin:0 0 8px 0;">جزاك الله خيراً!</h3>
-        <p style="margin:0; color:#e2e8f0; font-size:14px;">تم استلام ملاحظتك بنجاح، شكراً لمساهمتك في تطوير تطبيق <strong>ميقات</strong>.</p>
+        <p style="margin:0; color:var(--muted); font-size:14px;">تم استلام ملاحظتك بنجاح، شكراً لمساهمتك في تطوير تطبيق <strong>ميقات</strong></p>
       </div>
     </div>
   </div>
@@ -443,6 +325,21 @@ function setSeason(key, btn) {
 </div>
 
 <script>
+const themeInfo = {
+  emerald: { title: '🕌 الوضع العادي (الزمردي المغربي)', desc: 'أخضر زمردي داكن فاخر مع زخرفة زليج مغربي ومئذنة أندلسية ثلاثية الأبعاد، يتبدّل تلقائياً في التطبيق حسب المواسم الإسلامية' },
+  shaban:  { title: '🌙 وضع شهر شعبان (الياقوتي الهادئ)', desc: 'أزرق ياقوتي ملكي بدرجات سماوية مريحة للعين مع تفاصيل ذهبية لؤلؤية وهلال وكوكبة نجوم ناعمة للاستعداد لرمضان' },
+  ramadan: { title: '🏮 وضع شهر رمضان المبارك', desc: 'نيلي ليلي دافئ تتدلى فيه فوانيس رمضانية ثلاثية الأبعاد وزينة قمرية وهالة كهرمانية متلألئة على كامل الواجهة' },
+  qadr:    { title: '✨ وضع العشر الأواخر وليلة القدر', desc: 'بنفسجي مخملي عميق بإضاءة فضية هادئة وتوهج مخفف بعناية للخشوع والراحة البصرية أثناء قيام الليل وقراءة القرآن' },
+  hajj:    { title: '🕋 وضع ذي الحجة وأيام الحج', desc: 'أسود كسوة الكعبة المشرفة مطعّم بزخرفة ذهبية ومجسم ثلاثي الأبعاد للكعبة المشرفة مع تكبيرات الحرم والتلبية' }
+};
+function applyAppTheme(mode, btn) {
+  document.body.className = 't-' + mode;
+  document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sTitle').textContent = themeInfo[mode].title;
+  document.getElementById('sDesc').textContent = themeInfo[mode].desc;
+}
+
 (function(){
   try {
     var now = new Date();
@@ -469,40 +366,35 @@ function setSeason(key, btn) {
     document.getElementById('dw').style.display = 'none';
   }
 })();
-</script>
 
-<script>
-  document.getElementById('miqat-form').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    var form = e.target;
-    var btn = document.getElementById('miqat-submit');
-    btn.textContent = 'جاري الإرسال...';
-    btn.disabled = true;
-
-    var endpoint = 'https://' + 'formspree.io' + '/f/' + 'mljngnyz';
-
-    try {
-      var res = await fetch(endpoint, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
-      });
-
-      if (res.ok) {
-        form.style.display = 'none';
-        document.getElementById('miqat-thanks').style.display = 'block';
-      } else {
-        var data = await res.json();
-        alert(data.error || 'تعذر الإرسال، تأكد من ملء الرسالة بشكل صحيح.');
-        btn.textContent = 'إرسال الملاحظة ✉️';
-        btn.disabled = false;
-      }
-    } catch (err) {
-      alert('خطأ في الاتصال بالشبكة، تأكد من اتصالك بالإنترنت.');
+document.getElementById('miqat-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var form = e.target;
+  var btn = document.getElementById('miqat-submit');
+  btn.textContent = 'جاري الإرسال...';
+  btn.disabled = true;
+  var endpoint = 'https://' + 'formspree.io' + '/f/' + 'mljngnyz';
+  try {
+    var res = await fetch(endpoint, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      form.style.display = 'none';
+      document.getElementById('miqat-thanks').style.display = 'block';
+    } else {
+      var data = await res.json();
+      alert(data.error || 'تعذر الإرسال، تأكد من ملء الرسالة بشكل صحيح');
       btn.textContent = 'إرسال الملاحظة ✉️';
       btn.disabled = false;
     }
-  });
+  } catch (err) {
+    alert('خطأ في الاتصال بالشبكة، تأكد من اتصالك بالإنترنت');
+    btn.textContent = 'إرسال الملاحظة ✉️';
+    btn.disabled = false;
+  }
+});
 </script>
 </body>
 </html>
