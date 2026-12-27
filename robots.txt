@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://download.miqat-app.workers.dev/sitemap.xml
